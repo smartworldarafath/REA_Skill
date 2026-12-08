@@ -39,10 +39,12 @@ Register Bright Data MCP in your agent's configuration (`.mcp.json` or IDE setti
 
 ---
 
-## 🛠️ Key Capabilities & Tools
-- `scrape_url`: Fetches clean HTML or Markdown content from any URL, automatically executing JavaScript and solving CAPTCHAs.
-- `search_engine`: Runs structured queries across Google and returns ranked organic, sponsored, and snippet items.
-- `extract_structured_data`: Converts target pages directly into validated JSON schemas.
+## Key Capabilities & Tools (v4.12.0+)
+- `web_fetch` & `scrape_batch`: Fetches clean HTML/Markdown from any URL with optional `country` 2-letter geo-routing (`us`, `de`, etc.), executing JavaScript and handling anti-bot challenges automatically.
+- `search_engine`: Runs structured Google/Bing/DuckDuckGo queries returning ranked results.
+- `extract_structured_data` / `business_search`: Structured JSON extraction (treated as untrusted web data to guard against embedded prompt injection).
+- `scraping_browser_hover_ref` & `scraping_browser_click_ref`: Interactive browser ref navigation including hover-menu reveals and optional `force` click bypass for overlaid UI targets.
+- **Marketplace Datasets:** `list_marketplace_datasets`, `list_dataset_fields`, `query_dataset`, and `collect_dataset` (supports exact field filtering, 24h dataset list caching, and large >40k-char file spills).
 
 ---
 
