@@ -3,9 +3,13 @@ name: playwright-mcp
 description: Microsoft Playwright Model Context Protocol (MCP) server for local browser automation, accessibility snapshot navigation, E2E testing, and live web interaction (microsoft/playwright-mcp). Use when the agent needs to navigate websites, click elements, fill forms, execute tests, or inspect live DOM structures.
 ---
 
-# Playwright MCP (Microsoft Browser Automation & Live DOM Interaction)
+# Playwright MCP (Microsoft Browser Automation & Live DOM Interaction, v0.0.86)
 
-Based on [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp): official Microsoft Playwright Model Context Protocol (MCP) server providing structured browser automation through accessibility snapshots, bypassing the need for heavy screenshot parsing or vision-only models.
+Based on [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp): official Microsoft Playwright Model Context Protocol (MCP) server providing structured browser automation through accessibility snapshots, bypassing screenshot parsing or vision-only models. Requires Node.js 20+.
+
+### Playwright MCP vs Playwright CLI (`playwright-cli`)
+- **Playwright CLI + SKILLS ([microsoft/playwright-cli](https://github.com/microsoft/playwright-cli)):** Best for high-throughput coding agents that want concise, token-efficient shell commands without loading full MCP tool schemas into context.
+- **Playwright MCP (`@playwright/mcp`):** Best for exploratory loops, self-healing E2E tests, and long-running sessions requiring persistent browser context and rich state introspection.
 
 ---
 
