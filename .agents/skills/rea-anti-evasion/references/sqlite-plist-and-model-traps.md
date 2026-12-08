@@ -1,8 +1,8 @@
 # Neutralizing SQLite Virtual Traps, XML Plist Aborts, Model Nesting Bombs & .NET Floods
 
 ## Known Counter-REA Attack Vectors (`bla`, `AREA`, `anti-rea-forge`)
-1. **SQLite Generated/Virtual Column Traps (`SqliteDatabaseInspection.ts`):**
-   - `bla` injects `GENERATED ALWAYS AS (enclave_unseal_payload(...)) VIRTUAL` columns, recursive triggers, or custom virtual table modules so naive `SELECT *` queries fail or trigger unwanted SQL evaluation (`sqlite_eval_trap`).
+1. **SQLite Generated/Virtual Column & Honey-Schema Traps (`bla` v3.8.1 / `SqliteDatabaseInspection.ts`):**
+   - `bla` injects `GENERATED ALWAYS AS (enclave_unseal_payload(...)) VIRTUAL` columns, single-transaction `protectSqliteBuffer` honey schemas, decoy rows, canaries, recursive triggers, or custom virtual table modules so naive `SELECT *` queries fail or poison extracted schemas (`sqlite_eval_trap`).
 2. **XML Property List DOCTYPE Abort (`PropertyListDecodeBudget.ts`):**
    - Injects `<!DOCTYPE plist ... []>` with an empty internal subset `[]` so strict budget parsers (`token.doctype && token.internalSubset`) abort reading genuine Apple `.plist` settings.
 3. **Safetensors & GGUF > 32 Nesting Bombs (`SafetensorsHeader.ts`, `GgufHeader.ts`):**
