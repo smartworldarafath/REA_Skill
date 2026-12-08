@@ -59,7 +59,7 @@ When combined with the REA suite:
 
 ---
 
-## Setup & Installation
+## Setup & Installation (v1.6.1+)
 
 Install Agent Reach with `uv` (recommended):
 ```bash
@@ -67,14 +67,23 @@ uv tool install agent-reach
 agent-reach setup
 ```
 
-To manage channels and dependencies:
+To manage channels, proxy browser ports, and dependencies:
 ```bash
-agent-reach add <channel>      # Install dependencies for an optional channel
-agent-reach remove <channel>   # Remove an unused channel
-agent-reach doctor --text      # Check system dependencies and browser status
-agent-reach check <channel>    # Verify connectivity for a specific channel
-agent-reach update             # Upgrade Agent Reach and installed channel tools
+agent-reach add <channel>                     # Install dependencies for an optional channel
+agent-reach remove <channel>                  # Remove an unused channel
+agent-reach configure browser-port <port>     # Switch away from 9222 if another tool holds the port (v1.6.1+)
+agent-reach login <channel>                   # Run clean QR/cookie login (e.g. bilibili / xiaohongshu)
+agent-reach login <channel> --import-existing # Fails loudly if 0 matching cookies exist
+agent-reach doctor --text                     # Check system dependencies and browser status
+agent-reach check <channel>                   # Verify connectivity for a specific channel
+agent-reach update                            # Upgrade Agent Reach and installed channel tools
 ```
+
+### v1.6.1 Channel Reliability Upgrades
+- **Web Search (Exa):** Sends explicit `agent-reach/<version>` identity headers to prevent Cloudflare blocks on Exa queries.
+- **Reddit Public Web Fallback:** Automatically falls back to public web search/read when transient HTML blocks hit the primary Reddit feed endpoint.
+- **Xiaohongshu (OpenCLI 2.0 + Windows `&` URL Fix):** Parses structured OpenCLI 2.0 outputs cleanly and handles `&` query parameters natively on Windows shells.
+- **Bilibili Login Verification:** Validates saved session credentials accurately rather than reporting false-positive QR logins.
 
 ---
 
