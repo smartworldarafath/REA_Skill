@@ -1,9 +1,9 @@
 # Defeating Native VMs, OLLVM, Tarjan SCC Labyrinths & Stripped Metadata
 
 ## Known Counter-REA Attack Vectors
-1. **Pure-Rust Polymorphic VM (`ANTI-REA` `antirea-rust-v20` / VMP / Themida):**
-   - Secret/boundary functions isolated via semantic scope analysis and compiled to bytecode executed by a per-build polymorphic VM (`ChaCha20` 20-round CSPRNG, randomized `VmCtx` struct layout, `12..20` leaf opcode clusters with `0` internal `call`s, `W^X` runtime S-Box decryption wiped off stack immediately after execution, live `.rdata` ratchet).
-   - Causes Ghidra/IDA/Binary Ninja to show unreadable VM dispatcher loops (`0 / 45` static recovery).
+1. **Pure-Rust Polymorphic VM (`ANTI-REA` `antirea-rust-v20` / `format_version: 20` / VMP / Themida):**
+   - Secret/boundary functions isolated via semantic Cargo crate / ontology filtering (`antirea-cli compile-cargo`) and compiled to bytecode executed by a per-build polymorphic VM (`ChaCha20` 20-round CSPRNG, `HDR_PAIR_ROTS`, `_mm_unpackhi_epi64` with `black_box` yielding zero `pshufd ..., 0xee` instructions, `portable_simd128` cross-arch fallback, randomized `VmCtx` layout, `W^X` S-Box decryption wiped via `antirea_scrub_ephemeral_bytes`, and live `.rdata` ratchet `sample_vault_ciphertext_digest` over `ANTIREA_SBOX` / `ANTIREA_INV_SBOX` / `ANTIREA_CLUSTER_LUT` / `ANTIREA_RDATA_POOL`).
+   - 8-layer C & LLVM IR hardening (`antirea/hardening.py`) adds hash-resolved IAT entries (`antirea_resolve_symbol_by_hash`, `antirea_symbol_entry_t`), encrypted LLVM IR C-strings (`encrypt_llvm_ir_cstrings`), and mixed-Boolean-arithmetic rewrites (`rewrite_llvm_ir_mba`), causing Ghidra/IDA to emit unreadable VM/MBA loops (`0 / 45` static recovery).
 2. **OLLVM / Control-Flow Flattening (CFF) / `garble` / `goldberg`:**
    - Replaces linear control flow with state-machine `switch` dispatchers, opaque predicates, and encrypted strings.
 3. **Tarjan SCC Callgraph Labyrinths & Crash-Trace Decoys (`bla`):**
