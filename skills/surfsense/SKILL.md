@@ -16,19 +16,19 @@ Based on [MODSetter/SurfSense](https://github.com/MODSetter/SurfSense): an air-g
 
 ---
 
-## 🚀 Setup & Execution
+## Setup & Execution (v2.3.0+)
 
-### 1. Local / Self-Hosted Setup
-SurfSense can run entirely locally with Docker or Python:
+### 1. Local Desktop Installer / Self-Hosted Setup
+SurfSense provides native desktop installers (`surfsense_local`) alongside Docker deployment:
 
 ```bash
-# Clone the SurfSense repository
+# Quickstart via Docker Compose (Self-Hosted)
 git clone https://github.com/MODSetter/SurfSense.git
 cd SurfSense
-
-# Quickstart via Docker Compose
 docker compose up -d
 ```
+
+Includes bundled `.agents/skills/` engineering modules (`codebase-design`, `fastapi`, `frontend-workflow`, `tdd`, `shadcn`, `translate`) for contributors extending local pipelines.
 
 ### 2. Pairing with Local LLMs (Ollama / LM Studio)
 Configure SurfSense to point to local Ollama endpoints for 100% offline document intelligence:

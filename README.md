@@ -5,10 +5,10 @@
 
 # REA_Skill
 
-**Reverse Engineering, Lost Source Code Recovery, Security Assessment, Anti-Slop, Design Engineering & Persistent Memory Suite for Claude Code, Codex, Cursor & Antigravity — 542 drop-in `SKILL.md` files across 42 categories.**
+**Reverse Engineering, Lost Source Code Recovery, Security Assessment, Anti-Slop, Design Engineering & Persistent Memory Suite for Claude Code, Codex, Cursor & Antigravity — 549 drop-in `SKILL.md` files across 42 categories.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-542-red.svg)](#skill-index)
+[![Skills](https://img.shields.io/badge/skills-549-red.svg)](#skill-index)
 [![Categories](https://img.shields.io/badge/categories-42-orange.svg)](#categories)
 [![Prompts](https://img.shields.io/badge/prompts-500%2B-0284c7.svg)](https://smartworldarafath.github.io/REA_Skill/#prompt-vault)
 [![REA MCP](https://img.shields.io/badge/REA-Reverse%20Engineer%20Anything-ff6b00.svg)](https://github.com/morluto/rea)
@@ -35,15 +35,15 @@
 
 ## Overview
 
-`REA_Skill` is a unified library of **542 specialized skills across 42 categories** built for the [Claude Skills system](https://docs.claude.com), [OpenAI Codex](https://openai.com), [Google Antigravity](https://deepmind.google), Cursor, Windsurf, and Cline. It combines:
+`REA_Skill` is a unified library of **549 specialized skills across 42 categories** built for the [Claude Skills system](https://docs.claude.com), [OpenAI Codex](https://openai.com), [Google Antigravity](https://deepmind.google), Cursor, Windsurf, and Cline. It combines:
 
-1. **REA (Reverse Engineer Anything) Core & Full Source Recovery (18 skills):** Disassemble PE/ELF/Mach-O binaries, decompile Android APKs/iOS IPAs, unpack Webpack/Vite/WASM/Electron bundles, dissect PCAP/Protobuf protocols, extract Unity/Unreal/Godot game assets, and reconstruct **100% compilable source code with zero skeletons (`// TODO` banned)**.
-2. **Multi-Agent Intelligence & Browser MCP Suite (9 skills):** First-party owner authorization, Everything Claude Code (ECC) engineering rigor, Agent Reach zero-fee internet intelligence, SurfSense air-gapped RAG, and triple-engine browser automation (Playwright, Bright Data, Hyperbrowser).
+1. **REA (Reverse Engineer Anything) Core & Full Source Recovery (20 skills, updated for REA v7):** Disassemble PE/ELF/Mach-O/DOL/PPC64 binaries, inspect Node SEA/Deno/wxapkg/bFLT/BEAM/GPU/Model artifacts, decompile Android APKs/iOS IPAs, unpack Webpack/Vite/WASM/Electron bundles, dissect PCAP/HTTP3/Protobuf protocols, extract Unity/Unreal/Godot game assets, author format parsers (`rea-artifact-format`), trace defects (`rea-bug-fix`), defeat Anti-REA shields (`rea-anti-evasion`), and reconstruct **100% compilable source code with zero skeletons (`// TODO` banned)**.
+2. **Multi-Agent Intelligence & Browser MCP Suite (9 skills):** First-party owner authorization, Everything Claude Code (ECC) engineering rigor, Agent Reach (`v1.6.1`) zero-fee internet intelligence, SurfSense (`v2.3.0`) air-gapped RAG, and triple-engine browser automation (Playwright MCP `v0.0.86`, Bright Data MCP `v4.12.0`, Hyperbrowser MCP).
 3. **23-Category Security Assessment & Vulnerability Research Library (79 skills integrated from `claude-red`):** Structured `SKILL.md` methodologies spanning Web OWASP Top 10, JWT/OAuth, Active Directory, Wireless/BLE/Zigbee/LoRa, Cloud, Mobile MASVS, IoT/Firmware, Binary Mitigations, Crash Analysis, Coverage-Guided Fuzzing (AFL++/libFuzzer), APIs, Containers/Kubernetes, CI/CD, Cryptography, Supply Chain, and AI/LLM Security.
-4. **63 PayloadsAllTheThings Payload Skills (NEW in v2.1.0):** The complete [swisskyrepo/PayloadsAllTheThings](https://github.com/swisskyrepo/payloadsallthethings) library adapted as structured `SKILL.md` files — covering SQL/XSS/XXE/SSRF/SSTI/Command Injection, file upload bypass, deserialization, request smuggling, OAuth/JWT attacks, CORS, CSRF, open redirect, prototype pollution, prompt injection, race conditions, and 40+ more payload categories with full PoC content.
-5. **Understand Anything Codebase Understanding & Knowledge Graph Engine (9 skills + 10 agents, NEW in v2.2.0):** Full integration of [Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) — AST codebase analysis producing `.ua/knowledge-graph.json`, interactive React/xyflow dashboard with Louvain community clustering (`understand-dashboard`), deep component Q&A (`understand-chat`), git diff impact prediction (`understand-diff`), business domain flow mapping (`understand-domain`), component explainers (`understand-explain`), Figma design knowledge graphs (`understand-figma`), Karpathy LLM wiki parsing (`understand-knowledge`), and developer onboarding walkthroughs (`understand-onboard`).
-6. **Anti-Slop Clean Output System (6 skills):** Integrated from [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) — stopping generic AI interfaces, robotic comments, hyperbole marketing copy, mobile reflow issues, and accessibility flaws.
-7. **Design Engineering & Craft Systems (3 skills):** Integrated from [pbakaus/impeccable](https://github.com/pbakaus/impeccable), [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill), and [educlopez/ui-craft](https://github.com/educlopez/ui-craft) — 24-command design steering vocabulary (`/impeccable`), Awwwards-distilled frontend art direction (`design-taste-frontend`), and 10-item designer acceptance bar (`ui-craft`).
+4. **64 PayloadsAllTheThings Payload Skills:** The complete [swisskyrepo/PayloadsAllTheThings](https://github.com/swisskyrepo/payloadsallthethings) library adapted as structured `SKILL.md` files — covering SQL/XSS/XXE/SSRF/SSTI/Command Injection, Denial of Service (`payloads-dos`), file upload bypass, deserialization, request smuggling, OAuth/JWT attacks, CORS, CSRF, open redirect, prototype pollution, prompt injection, race conditions, and 45+ more payload categories with full PoC content.
+5. **Understand Anything Codebase Understanding & Knowledge Graph Engine (9 skills + 12 agents):** Full integration of [Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) — AST codebase analysis producing `.ua/knowledge-graph.json`, interactive React/xyflow dashboard with Louvain community clustering (`understand-dashboard`), deep component Q&A (`understand-chat`), git diff impact prediction (`understand-diff`), business domain flow mapping (`understand-domain`), component explainers (`understand-explain`), Figma design knowledge graphs (`understand-figma`), Karpathy LLM wiki parsing (`understand-knowledge`), and developer onboarding walkthroughs (`understand-onboard`).
+6. **Anti-Slop Clean Output System (7 skills, `v4.1.0`):** Integrated from [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) — stopping generic AI interfaces, robotic comments, hyperbole marketing copy, mobile reflow issues, pixel/zoom fidelity drift (`antislop-pixel`), and accessibility flaws.
+7. **Design Engineering & Craft Systems (6 skills):** Integrated from [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (`v4.13.1`), [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (`v2.5.1`), and [educlopez/ui-craft](https://github.com/educlopez/ui-craft) — 24-command design steering vocabulary (`/impeccable`), Awwwards-distilled frontend art direction (`design-taste-frontend` + 22 references & gate scripts), and 10-item designer acceptance bar (`ui-craft`, `ui-craft-dense-dashboard`, `ui-craft-editorial`, `ui-craft-minimal`).
 8. **Anti-AI-Slop Writing Discipline (1 skill):** Integrated from [jalaalrd/anti-ai-slop-writing](https://github.com/jalaalrd/anti-ai-slop-writing) — eliminates 50+ robotic words, formulaic phrases, and rule-of-three tells.
 9. **Persistent Memory Compression (1 skill):** Integrated from [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) — cross-session memory compression system distilling conversation transcripts into durable project snapshots.
 10. **High-Performance Headless Browser (1 skill):** Integrated from [lightpanda-io/browser](https://github.com/lightpanda-io/browser) — headless browser built in Zig (16x lighter, 9x faster than Chromium) with full CDP compatibility.
@@ -167,7 +167,9 @@ npx skills add morluto/rea --skill reverse-engineer-anything
 
 | Skill | Description |
 |---|---|
-| [`rea-anti-evasion`](skills/rea-core/rea-anti-evasion/SKILL.md) | Counter-Anti-REA evasion detector, preflight sanitizer (`scripts/rea-preflight-sanitize.mjs`), and deobfuscation playbooks defeating BLA, AREA, ANTI-REA, Anti-REA Forge, and DeRea |
+| [`rea-anti-evasion`](skills/rea-core/rea-anti-evasion/SKILL.md) | Counter-Anti-REA evasion detector, preflight sanitizer (`scripts/rea-preflight-sanitize.mjs`), and deobfuscation playbooks defeating BLA v3.8.1, AREA, ANTI-REA V20, Anti-REA Forge, and DeRea |
+| [`rea-artifact-format`](skills/rea-core/rea-artifact-format/SKILL.md) | Authoring format probes, layout extractors, and bounded readers for `inspect_artifact` / `extract_artifact` |
+| [`rea-bug-fix`](skills/rea-core/rea-bug-fix/SKILL.md) | Owning-boundary defect tracing, independent failing regression tests, and superseding cleanup workflow |
 | [`rea-universal-orchestrator`](skills/rea-core/rea-universal-orchestrator/SKILL.md) | Master artifact auto-detection & router for all 500+ Prompt Vault templates and custom reverse-engineering tasks |
 | [`rea-grill-me`](skills/rea-core/rea-grill-me/SKILL.md) | *(User-Invoked)* Relentless frontier-question interview to scope reverse engineering, source recovery, or audit plans |
 | [`rea-grilling`](skills/rea-core/rea-grilling/SKILL.md) | Interactive decision-tree interrogation engine computing compiler, fidelity, asset, and verification trade-offs |
@@ -519,6 +521,7 @@ npx skills add morluto/rea --skill reverse-engineer-anything
 | [`payloads-reverse-proxy`](skills/payloads-web/payloads-reverse-proxy/SKILL.md) | Reverse proxy misconfiguration — path confusion, header injection, and SSRF via proxy |
 | [`payloads-vhosts`](skills/payloads-web/payloads-vhosts/SKILL.md) | Virtual host discovery — Host header manipulation for multi-tenant SSRF escalation |
 | [`payloads-hidden-params`](skills/payloads-web/payloads-hidden-params/SKILL.md) | Hidden parameter discovery wordlists for attack surface expansion |
+| [`payloads-dos`](skills/payloads-web/payloads-dos/SKILL.md) | Application-layer DoS & resource-exhaustion resilience patterns — parser bombs, ReDoS & quota stress tests |
 | [`payloads-orm-leak`](skills/payloads-web/payloads-orm-leak/SKILL.md) | ORM query leak payloads for Django, Hibernate, ActiveRecord data exfiltration |
 
 ### Payload Research Library

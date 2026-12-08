@@ -11,7 +11,7 @@ Covers all first-party game remastering, lost project recovery, shader decompila
 ## Execution Pipeline
 1. **Engine & Binary Architecture Recovery:**
    - Unity: inspect Managed `.dll` assemblies (`inspect_managed_artifact`) or IL2CPP `GameAssembly.dll` + `global-metadata.dat`, and reconstruct C# MonoBehaviour scripts, ScriptableObjects, and scene hierarchies.
-   - Godot / Unreal / Custom Native Engines: inspect `.pck`, `.pak`, or custom resource sections (`inspect_pe_resources`, `inspect_artifact`, `extract_artifact`), and reconstruct engine scene graphs and game loop logic.
+   - Godot / Unreal / Console / Custom Native Engines: inspect `.pck`, `.pak`, GPU asset headers (**`DDS`, `GLB`, `KTX`, `KTX2`** via `inspect_artifact`/`extract_artifact`), PE resources (`inspect_pe_resources`, `inspect_native_exports`), **GameCube/Wii `DOL` & PowerPC `ELFv2`** via Ghidra (`open_binary` with explicit DOL selection on `0x80000000..0x81800000`), and **CUDA fatbins / CUBIN / PTX / AMDGPU HSA-PAL / HIP CCOB** via `inspect_gpu_code_objects`.
 2. **Shader Decompilation & Graphics Pipeline Recovery:**
    - Extract embedded DirectX (`DXBC` / `DXIL`), Vulkan (`SPIR-V`), OpenGL (`GLSL`), or Metal shaders from binary sections or RCDATA resources.
    - Reconstruct readable, compilable `.hlsl`, `.glsl`, or `.wgsl` vertex, pixel/fragment, and compute shaders with constant buffer (`cbuffer`) struct definitions.

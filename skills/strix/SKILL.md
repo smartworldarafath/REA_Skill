@@ -11,14 +11,13 @@ This skill integrates **[Strix](https://github.com/usestrix/strix)** — the ope
 
 Strix is **strictly for targets you own or have explicit, written authorization to test**. Unauthorized testing is illegal in most jurisdictions.
 
-## What Strix Does
+## What Strix Does (v1.8.0+)
 
-- **Autonomous AI hacking:** AI agents that actively test your targets and propose fixes.
-- **CI/CD ready:** Integrates with GitHub Actions to scan every pull request.
-- **Cloud scans:** `strix cloud scans start --engagement-type live_test --domain-ids <uuid> --wait`
-- **Vulnerability listing:** `strix cloud vulns list --severity critical` (JSON output supported)
-- **MCP servers:** Connect your own Model Context Protocol servers via `~/.strix/mcp-servers.json` and expose their tools to the agent during a run.
-- **REST API:** Every cloud operation has a matching `strix cloud <resource> <verb>` command.
+- **Autonomous AI hacking:** Multi-agent dynamic testing (`strix --target ./app-directory`) that builds working PoCs rather than static false positives.
+- **9 Built-in Domain Workflows:** Covers `api-security-testing`, `application-security-testing`, `ci-security-scanning-with-strix`, `find-security-vulnerabilities-in-code`, `fix-security-vulnerabilities-with-strix`, `managed-pentesting-with-strix`, `owasp-top-10-testing`, `penetration-testing-with-strix`, and `web-app-penetration-testing`.
+- **CI/CD Ready:** Integrates with GitHub Actions to scan pull requests automatically and block insecure merges before production.
+- **Cloud Scans & Vulns CLI:** `strix cloud scans start --engagement-type live_test --domain-ids <uuid> --wait` and `strix cloud vulns list --severity critical --json`.
+- **MCP Servers:** Connect external MCP servers via `~/.strix/mcp-servers.json`.
 
 ## ⚡ Integration with REA (Reverse Engineer Anything)
 
@@ -36,19 +35,21 @@ strix cloud scans start --engagement-type live_test --domain-ids <uuid> --wait
 strix cloud vulns list --severity critical --json
 ```
 
-## 🚀 Setup & Installation
+## Setup & Installation
 
-Strix is a Python/uv project. Install from the upstream repository:
-
+**Standalone CLI (Recommended):**
 ```bash
-# Clone Strix (upstream: https://github.com/usestrix/strix)
+curl -sSL https://strix.ai/install | bash
+export STRIX_LLM="vercel_ai_gateway/zai/glm-5.3"
+export LLM_API_KEY="YOUR_API_KEY"
+strix --target ./app-directory   # Saves results under strix_runs/<run-name>
+```
+
+**From Source (Python / uv, v1.8.0):**
+```bash
 git clone https://github.com/usestrix/strix.git
 cd strix
-
-# Install dependencies
 uv sync
-
-# Run Strix
 uv run strix --help
 ```
 

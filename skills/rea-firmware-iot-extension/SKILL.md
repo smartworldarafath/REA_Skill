@@ -9,9 +9,9 @@ description: Authorized reverse engineering for embedded firmware, IoT images, R
 Covers all first-party reverse engineering tasks beyond standard desktop/web/mobile apps, including embedded firmware images, bootloaders, RTOS binaries, EVM smart contracts, and digital signal recordings.
 
 ## Execution Pipeline
-1. **Firmware & Embedded Systems (`inspect_firmware_regions`, `extract_firmware`):**
-   - Identify partition tables, bootloader headers (U-Boot), compressed filesystems (SquashFS, CramFS, JFFS2, LittleFS), and bare-metal load addresses.
-   - Disassemble ARM Cortex-M/A, MIPS, RISC-V, Xtensa (ESP32), or AVR code using REA MCP (`open_binary`, `list_procedures`, `procedure_pseudo_code`) and Rizin/Ghidra.
+1. **Firmware & Embedded Systems (`inspect_firmware_regions`, `extract_firmware`, `inspect_artifact`):**
+   - Identify partition tables, bootloader headers (U-Boot), compressed filesystems (SquashFS, CramFS, JFFS2, LittleFS), uClinux flat executables (**`bFLT`** via `inspect_artifact`/`extract_artifact` for no-MMU Cortex-M/ColdFire/Blackfin/RISC-V nommu), Erlang **`FOR1`/`BEAM`** bytecode containers (`inspect_erlang_beam`), and bare-metal load addresses.
+   - Disassemble ARM Cortex-M/A, MIPS, PowerPC (`EM_PPC`/`EM_PPC64` ELFv2 & GameCube/Wii `DOL`), RISC-V, Xtensa (ESP32), or AVR code using REA MCP (`open_binary`, `list_procedures`, `procedure_pseudo_code`) and Rizin/Ghidra.
    - Reconstruct peripheral MMIO register maps (UART, SPI, I2C, GPIO, DMA) and clean C/Rust embedded firmware projects (`Cargo.toml` / `CMakeLists.txt` / `Makefile`).
 2. **Smart Contracts & EVM Bytecode (`inspect_evm_interface`):**
    - Extract 4-byte function selectors, event topic hashes, storage slot layouts, and access control modifiers, and reconstruct clean, verified Solidity (`.sol`) contracts with Foundry/Hardhat tests.

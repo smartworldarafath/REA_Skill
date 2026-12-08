@@ -1,2 +1,4 @@
-display_name: Impeccable Design Vocabulary
-short_description: Design vocabulary and quality enforcement system for AI coding agents with 24 commands to steer, review, and catch AI slop before it ships.
+interface:
+  display_name: Impeccable
+  short_description: Use when the user wants to design, redesign, shape, critique, audit, polish, simplify,...
+  default_prompt: Use Impeccable to redesign, critique, audit, or polish this frontend.

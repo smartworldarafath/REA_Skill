@@ -142,6 +142,7 @@ apksigner verify -v modified_app_signed.apk
 ## Technical Constraints & Troubleshooting
 
 - **Duplicate Resource Errors (`aapt: duplicate resource`):** Use the `--use-aapt2` flag during build to resolve resource namespace conflicts.
+- **Trailing Percent Format Strings (Apktool 3.x / PR #4270):** Modern Apktool properly ignores trailing literal `%` characters in `findFormatSpecifiers` so localized `strings.xml` entries with unescaped trailing percents decode and rebuild cleanly without false positional-argument crashes.
 - **Multidex Reconstruction:** Apktool automatically detects multiple DEX folders (`smali_classes2`, `smali_classes3`) and repackages them into corresponding DEX files during compilation.
 - **Resource ID Collisions:** When editing XML attributes, reference existing public IDs defined in `res/values/public.xml` to prevent build breakage.
 - **Smali Syntax Validation:** Ensure local register allocations (`.locals` count) accommodate any added variables or constants before rebuilding.

@@ -1,7 +1,7 @@
 {
   "name": "rea-skills",
-  "version": "2.5.0",
-  "description": "Universal Reverse Engineering, Lost Source Code Recovery, Binary Disassembly, Web/Mobile Security Auditing & Asset Reconstruction skill suite powered by REA MCP.",
+  "version": "2.6.0",
+  "description": "Unified 549-Skill Reverse Engineering, Payload Library, Security Auditing, Codebase Knowledge Graph, Anti-Slop & Multi-Agent Suite powered by REA MCP v7.",
   "type": "module",
   "repository": {
     "type": "git",

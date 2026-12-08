@@ -1,16 +1,18 @@
 {
   "name": "rea-skills",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "license": "MIT",
   "homepage": "https://smartworldarafath.github.io/REA_Skill/",
   "repository": "https://github.com/smartworldarafath/REA_Skill",
   "totalCategories": 42,
-  "totalSkills": 542,
+  "totalSkills": 549,
   "categories": {
     "rea-core": [
       "rea-analysis-optimization",
       "rea-anti-evasion",
+      "rea-artifact-format",
       "rea-binary-disassembly",
+      "rea-bug-fix",
       "rea-changelog-update",
       "rea-ci-tests-audit",
       "rea-database-storage-recovery",
@@ -203,6 +205,7 @@
       "payloads-cve",
       "payloads-dep-confusion",
       "payloads-deserial",
+      "payloads-dos",
       "payloads-file-upload",
       "payloads-hidden-params",
       "payloads-idor",
@@ -268,12 +271,16 @@
       "antislop-copywriting",
       "antislop-human",
       "antislop-layoutmobile",
+      "antislop-pixel",
       "antislop-ui"
     ],
     "design-taste": [
       "design-taste-frontend",
       "impeccable",
-      "ui-craft"
+      "ui-craft",
+      "ui-craft-dense-dashboard",
+      "ui-craft-editorial",
+      "ui-craft-minimal"
     ],
     "writing-quality": [
       "anti-ai-slop-writing"
@@ -654,7 +661,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/agent-eval/SKILL.md",
       "agentPath": ".agents/skills/agent-eval/SKILL.md",
-      "description": "Head-to-head comparison of coding agents (Claude Code, Aider, Codex, etc.) on custom tasks with pass rate, cost, time, and consistency metrics. Use when choosing between coding agents, or when a change to an agent setup needs measured pass rate, cost, and time rather than an impression. license: MIT"
+      "description": "Head-to-head comparison of coding agents (Claude Code, Aider, Codex, etc.) on custom tasks with pass rate, cost, time, and consistency metrics. Use when choosing between coding agents, or when a change to an agent setup needs measured pass rate, cost, and time rather than an impression."
     },
     {
       "name": "agent-harness-construction",
@@ -668,7 +675,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/agent-introspection-debugging/SKILL.md",
       "agentPath": ".agents/skills/agent-introspection-debugging/SKILL.md",
-      "description": "Structured self-debugging workflow for AI agent failures using capture, diagnosis, contained recovery, and introspection reports. Use when an agent run fails and you need a reproducible diagnosis instead of a retry. license: MIT"
+      "description": "Structured self-debugging workflow for AI agent failures using capture, diagnosis, contained recovery, and introspection reports. Use when an agent run fails and you need a reproducible diagnosis instead of a retry."
     },
     {
       "name": "agent-payment-x402",
@@ -682,7 +689,7 @@
       "category": "agent-ecosystem",
       "path": "skills/agent-ecosystem/agent-reach/SKILL.md",
       "agentPath": ".agents/skills/agent-reach/SKILL.md",
-      "description": "Read-only access to internet platforms (Twitter/X, Reddit, YouTube subtitles, GitHub, LinkedIn, Bilibili, web). Use when the agent needs to search, read web links, retrieve social discussions, CVE/vulnerability intel, or when standard web search/fetch is blocked or insufficient."
+      "description": "Read-only access to internet platforms (Twitter/X, Reddit, YouTube transcripts, GitHub, LinkedIn, Instagram, Bilibili, Zhihu, Substack, web). Use when the agent needs to search, read web links, retrieve social discussions, CVE/vulnerability intel, or when standard web search or curl/fetch is blocked by Cloudflare or bot protection."
     },
     {
       "name": "agent-runtime-gateway-smoke-test",
@@ -703,14 +710,14 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/agent-self-evaluation/SKILL.md",
       "agentPath": ".agents/skills/agent-self-evaluation/SKILL.md",
-      "description": "Use after completing any non-trivial task. The agent self-rates its output on 5 axes — accuracy, completeness, clarity, actionability, conciseness — with concrete evidence per criterion. Produces a structured 1-5 scorecard with specific improvement suggestions. origin: ECC"
+      "description": "Use after completing any non-trivial task. The agent self-rates its output on 5 axes — accuracy, completeness, clarity, actionability, conciseness — with concrete evidence per criterion. Produces a structured 1-5 scorecard with specific improvement suggestions."
     },
     {
       "name": "agent-sort",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/agent-sort/SKILL.md",
       "agentPath": ".agents/skills/agent-sort/SKILL.md",
-      "description": "Build an evidence-backed ECC install plan for a specific repo by sorting skills, commands, rules, hooks, and extras into DAILY vs LIBRARY buckets using parallel repo-aware review passes. Use when ECC should be trimmed to what a project actually needs instead of loading the full bundle. license: MIT"
+      "description": "Build an evidence-backed ECC install plan for a specific repo by sorting skills, commands, rules, hooks, and extras into DAILY vs LIBRARY buckets using parallel repo-aware review passes. Use when ECC should be trimmed to what a project actually needs instead of loading the full bundle."
     },
     {
       "name": "agentic-engineering",
@@ -766,14 +773,14 @@
       "category": "anti-slop",
       "path": "skills/anti-slop/antislop/SKILL.md",
       "agentPath": ".agents/skills/antislop/SKILL.md",
-      "description": "Anti Slop: Rules for AI Coding Agents. The core filter. Load always to stop generic AI slop."
+      "description": "Anti Slop: Rules for AI Coding Agents. Use when a task generates, edits, or reviews UI, web pages, user-facing copy, or code comments. Not for backend, data, infrastructure, or test-only work."
     },
     {
       "name": "antislop-code",
       "category": "anti-slop",
       "path": "skills/anti-slop/antislop-code/SKILL.md",
       "agentPath": ".agents/skills/antislop-code/SKILL.md",
-      "description": "Code comment hygiene for AI coding agents: remove generic AI-slop comments, keep the valuable ones, never touch the code."
+      "description": "Code comment hygiene for AI coding agents: remove generic AI-slop comments, keep the valuable ones, never touch the code. Load with the core."
     },
     {
       "name": "antislop-copywriting",
@@ -787,7 +794,7 @@
       "category": "anti-slop",
       "path": "skills/anti-slop/antislop-human/SKILL.md",
       "agentPath": ".agents/skills/antislop-human/SKILL.md",
-      "description": "Human and accessibility skill for antislop. Contrast, keyboard, focus, states, and interaction affordances for real people. Includes the contrast checker."
+      "description": "Human and accessibility skill for antislop. Contrast, keyboard, focus, states, and interaction affordances for real people. Includes the contrast checker. Load with the core."
     },
     {
       "name": "antislop-layoutmobile",
@@ -795,6 +802,13 @@
       "path": "skills/anti-slop/antislop-layoutmobile/SKILL.md",
       "agentPath": ".agents/skills/antislop-layoutmobile/SKILL.md",
       "description": "Mobile layout skill for antislop. Use for layouts that reflow across screen sizes, phone to desktop: grids, overflow, tap targets. Load with the core."
+    },
+    {
+      "name": "antislop-pixel",
+      "category": "anti-slop",
+      "path": "skills/anti-slop/antislop-pixel/SKILL.md",
+      "agentPath": ".agents/skills/antislop-pixel/SKILL.md",
+      "description": "Reproduce a web UI 1:1 (Reference Website) or extract a measured Design System spec (design.md) from Screenshots (single or multi-state), Live Links, or Screen Recordings. Runs Step 0 preflight readiness checks first, adapts keyframes to cover long scrolls cleanly, keeps debug artifacts in .antislop-pixel/, and enforces calibrated pixel, structural, and zoom gates."
     },
     {
       "name": "antislop-ui",
@@ -815,7 +829,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/api-design/SKILL.md",
       "agentPath": ".agents/skills/api-design/SKILL.md",
-      "description": "REST API design patterns including resource naming, status codes, pagination, filtering, error responses, versioning, and rate limiting for production APIs. Use when designing or reviewing REST endpoints, resource names, status codes, pagination, or versioning. license: MIT"
+      "description": "REST API design patterns including resource naming, status codes, pagination, filtering, error responses, versioning, and rate limiting for production APIs. Use when designing or reviewing REST endpoints, resource names, status codes, pagination, or versioning."
     },
     {
       "name": "apktool",
@@ -836,7 +850,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/article-writing/SKILL.md",
       "agentPath": ".agents/skills/article-writing/SKILL.md",
-      "description": "Write articles, guides, blog posts, tutorials, newsletter issues, and other long-form content in a distinctive voice derived from supplied examples or brand guidance. Use when the user wants polished written content longer than a paragraph, especially when voice consistency, structure, and credibility matter. license: MIT"
+      "description": "Write articles, guides, blog posts, tutorials, newsletter issues, and other long-form content in a distinctive voice derived from supplied examples or brand guidance. Use when the user wants polished written content longer than a paragraph, especially when voice consistency, structure, and credibility matter."
     },
     {
       "name": "automation-audit-ops",
@@ -869,44 +883,44 @@
     {
       "name": "awesome-hacking",
       "category": "resources",
-      "path": "skills/awesome-hacking/SKILL.md",
+      "path": "skills/resources/awesome-hacking/SKILL.md",
       "agentPath": ".agents/skills/awesome-hacking/SKILL.md",
-      "description": "Collection of curated security lists for hackers, pentesters, and security researchers (Android, AppSec, Bug Bounty, AI Security, Cryptography, Forensics, Payloads, Reverse Engineering, Web Security, etc.) for owner-authorized auditing. References Awesome Hacking externally (CC0-1.0); no content copied into REA_Skill (MIT)."
+      "description": "Awesome Hacking — a collection of awesome lists for hackers, pentesters, and security researchers (Android, AppSec, Bug Bounty, AI Security, Cryptography, Forensics, Payloads, Reverse Engineering, Web Security, and more). CC0-1.0 licensed; referenced externally only, no content copied."
     },
     {
       "name": "awesome-hacking-resources",
       "category": "resources",
-      "path": "skills/awesome-hacking-resources/SKILL.md",
+      "path": "skills/resources/awesome-hacking-resources/SKILL.md",
       "agentPath": ".agents/skills/awesome-hacking-resources/SKILL.md",
-      "description": "Curated collection of hacking/penetration testing resources (learning, CTF, exploit dev, privilege escalation, OSINT, malware analysis, AI red teaming, vulnerable apps/OS, exploits, forums) for owner-authorized learning and auditing. References Awesome Hacking Resources externally (GPL-3.0); no content copied into REA_Skill (MIT)."
+      "description": "Awesome Hacking Resources — curated collection of hacking/penetration testing resources (learning, CTF, exploit dev, privilege escalation, OSINT, malware analysis, AI red teaming, vulnerable apps/OS, exploits, forums). GPL-3.0 licensed; referenced externally only, no content copied."
     },
     {
       "name": "backend-patterns",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/backend-patterns/SKILL.md",
       "agentPath": ".agents/skills/backend-patterns/SKILL.md",
-      "description": "Backend architecture patterns, API design, database optimization, and server-side best practices for Node.js, Express, and Next.js API routes. Use when building or reviewing Node.js, Express, or Next.js API routes and their data access. license: MIT"
+      "description": "Backend architecture patterns, API design, database optimization, and server-side best practices for Node.js, Express, and Next.js API routes. Use when building or reviewing Node.js, Express, or Next.js API routes and their data access."
     },
     {
       "name": "benchmark",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/benchmark/SKILL.md",
       "agentPath": ".agents/skills/benchmark/SKILL.md",
-      "description": "Measure performance baselines and detect regressions across browser Core Web Vitals (LCP, INP, CLS, page weight), API endpoint latency percentiles, and build/test feedback times, with before/after comparison stored in git-tracked .ecc/benchmarks JSON. Use when checking page speed, responding to 'it feels slow' reports, verifying launch performance targets, or comparing stack alternatives. license: MIT"
+      "description": "Measure performance baselines and detect regressions across browser Core Web Vitals (LCP, INP, CLS, page weight), API endpoint latency percentiles, and build/test feedback times, with before/after comparison stored in git-tracked .ecc/benchmarks JSON. Use when checking page speed, responding to 'it feels slow' reports, verifying launch performance targets, or comparing stack alternatives."
     },
     {
       "name": "benchmark-methodology",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/benchmark-methodology/SKILL.md",
       "agentPath": ".agents/skills/benchmark-methodology/SKILL.md",
-      "description": "Use after competitive-platform-analysis has produced a tiered competitor set.   Scores each competitor across nine weighted dimensions (positioning, voice,   visual craft, offer packaging, evidence, enterprise-readiness, thought   leadership, pricing, client's strategic tension) with explicit 1–5 rubrics   and a tension-plot. Precedes competitive-report-structure. license: MIT"
+      "description": ">-"
     },
     {
       "name": "benchmark-optimization-loop",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/benchmark-optimization-loop/SKILL.md",
       "agentPath": ".agents/skills/benchmark-optimization-loop/SKILL.md",
-      "description": "Turn a user's improvement goal into a bounded benchmark-guided loop: define success and hard constraints, establish a baseline, test one-hypothesis variants, and promote the best measured admissible result with reproducible commands. Use for repeated measured improvements to correctness, quality, task completion, reliability, speed, or cost, including recursive optimization and implementation comparisons. license: MIT"
+      "description": ">-"
     },
     {
       "name": "bengali-nlp",
@@ -941,14 +955,14 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/brand-discovery/SKILL.md",
       "agentPath": ".agents/skills/brand-discovery/SKILL.md",
-      "description": "Use when a brand needs to discover or articulate its identity through   structured multi-session interviews. Covers purpose, positioning, audience,   personality, voice, narrative, and founder-brand tension across 8 modules   using laddering, 5 Whys, and projective techniques. Produces a resumable   session with disk-persisted state and a master brandbook (90_SYNTHESIS.md). license: MIT"
+      "description": ">-"
     },
     {
       "name": "brand-voice",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/brand-voice/SKILL.md",
       "agentPath": ".agents/skills/brand-voice/SKILL.md",
-      "description": "Build a source-derived writing style profile from real posts, essays, launch notes, docs, or site copy, then reuse that profile across content, outreach, and social workflows. Use when the user wants voice consistency without generic AI writing tropes. license: MIT"
+      "description": "Build a source-derived writing style profile from real posts, essays, launch notes, docs, or site copy, then reuse that profile across content, outreach, and social workflows. Use when the user wants voice consistency without generic AI writing tropes."
     },
     {
       "name": "brightdata-mcp",
@@ -976,7 +990,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/bun-runtime/SKILL.md",
       "agentPath": ".agents/skills/bun-runtime/SKILL.md",
-      "description": "Bun as runtime, package manager, bundler, and test runner. When to choose Bun vs Node, migration notes, and Vercel support. license: MIT"
+      "description": "Bun as runtime, package manager, bundler, and test runner. When to choose Bun vs Node, migration notes, and Vercel support."
     },
     {
       "name": "canary-watch",
@@ -990,14 +1004,14 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/carrier-relationship-management/SKILL.md",
       "agentPath": ".agents/skills/carrier-relationship-management/SKILL.md",
-      "description": "Manage truckload, LTL, and intermodal carrier portfolios: sourcing and FMCSA vetting, freight rate and fuel-surcharge negotiation, RFPs and routing guides, carrier scorecards, allocation, and renewals. Use when onboarding carriers, running freight RFPs, negotiating rates, evaluating carrier performance, reallocating freight, or building freight strategy.\" license: Apache-2.0 homepage: https://github.com/affaan-m/ECC"
+      "description": "Manage truckload, LTL, and intermodal carrier portfolios: sourcing and FMCSA vetting, freight rate and fuel-surcharge negotiation, RFPs and routing guides, carrier scorecards, allocation, and renewals. Use when onboarding carriers, running freight RFPs, negotiating rates, evaluating carrier performance, reallocating freight, or building freight strategy."
     },
     {
       "name": "change-impact",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/change-impact/SKILL.md",
       "agentPath": ".agents/skills/change-impact/SKILL.md",
-      "description": "Perform evidence-backed impact analysis before changing code, data, interfaces, or governance documents, then compare the planned impact with the actual diff after implementation. Covers call paths, data and schema, API contracts, tests, documentation, ADRs, deployment, migration, and rollback. Use for cross-module or high-risk changes, database migrations, authentication, public interfaces, blast-radius questions, pre-change checks, and post-implementation alignment."
+      "description": ">-"
     },
     {
       "name": "cisco-ios-patterns",
@@ -1016,9 +1030,9 @@
     {
       "name": "claude-bughunter",
       "category": "bug-bounty",
-      "path": "skills/claude-bughunter/SKILL.md",
+      "path": "skills/bug-bounty/claude-bughunter/SKILL.md",
       "agentPath": ".agents/skills/claude-bughunter/SKILL.md",
-      "description": "Claude Code skill bundle for bug hunting and external red-team work (82 skills, 15 slash commands, 681 disclosed-report patterns across 24 vulnerability classes) for owner-authorized security auditing. References Claude-BugHunter externally (MIT code + CC-BY-4.0 content); no content copied into REA_Skill."
+      "description": "Claude-BugHunter — a Claude Code skill bundle for bug hunting and external red-team work (82 skills, 15 slash commands, 681 disclosed-report patterns across 24 vulnerability classes). MIT + CC-BY-4.0; referenced externally only, no content copied."
     },
     {
       "name": "claude-mem",
@@ -1067,21 +1081,21 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/coding-standards/SKILL.md",
       "agentPath": ".agents/skills/coding-standards/SKILL.md",
-      "description": "Baseline cross-project coding conventions for naming, readability, immutability, and code-quality review. Use detailed frontend or backend skills for framework-specific patterns. Use when reviewing code quality or naming with no framework-specific skill that applies. license: MIT"
+      "description": "Baseline cross-project coding conventions for naming, readability, immutability, and code-quality review. Use detailed frontend or backend skills for framework-specific patterns. Use when reviewing code quality or naming with no framework-specific skill that applies."
     },
     {
       "name": "competitive-platform-analysis",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/competitive-platform-analysis/SKILL.md",
       "agentPath": ".agents/skills/competitive-platform-analysis/SKILL.md",
-      "description": "Use when scoping a competitive landscape — identifying, categorising, and   score-filtering a competitor set before any benchmarking begins. Decides who   counts as a competitor, which tier they belong to, and which sources to mine.   First step in the three-skill competitive pipeline; precedes   benchmark-methodology. license: MIT"
+      "description": ">-"
     },
     {
       "name": "competitive-report-structure",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/competitive-report-structure/SKILL.md",
       "agentPath": ".agents/skills/competitive-report-structure/SKILL.md",
-      "description": "Use after benchmark-methodology has produced scored competitor profile cards.   Assembles findings into a decision-grade report: landscape map, competitor   profiles, benchmarking matrix, white-space analysis, strategic recommendations,   and team alignment trigger questions. Final step in the three-skill competitive   pipeline. license: MIT"
+      "description": ">-"
     },
     {
       "name": "compose-multiplatform-patterns",
@@ -1123,7 +1137,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/content-engine/SKILL.md",
       "agentPath": ".agents/skills/content-engine/SKILL.md",
-      "description": "Create platform-native content systems for X, LinkedIn, TikTok, YouTube, newsletters, and repurposed multi-platform campaigns. Use when the user wants social posts, threads, scripts, content calendars, or one source asset adapted cleanly across platforms. license: MIT"
+      "description": "Create platform-native content systems for X, LinkedIn, TikTok, YouTube, newsletters, and repurposed multi-platform campaigns. Use when the user wants social posts, threads, scripts, content calendars, or one source asset adapted cleanly across platforms."
     },
     {
       "name": "content-hash-cache-pattern",
@@ -1137,7 +1151,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/context-and-decisions/SKILL.md",
       "agentPath": ".agents/skills/context-and-decisions/SKILL.md",
-      "description": "Govern stable domain context with a narrowly scoped CONTEXT.md when needed, and route hard-to-reverse decisions to ECC's existing architecture-decision-records skill. Use when domain terms require repeated explanation, one term has multiple meanings, unclear language causes module-boundary mistakes, or domain semantics must remain separate from architecture decisions."
+      "description": ">-"
     },
     {
       "name": "context-budget",
@@ -1235,7 +1249,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/crosspost/SKILL.md",
       "agentPath": ".agents/skills/crosspost/SKILL.md",
-      "description": "Multi-platform content distribution across X, LinkedIn, Threads, and Bluesky. Adapts content per platform using content-engine patterns. Never posts identical content cross-platform. Use when the user wants to distribute content across social platforms. license: MIT"
+      "description": "Multi-platform content distribution across X, LinkedIn, Threads, and Bluesky. Adapts content per platform using content-engine patterns. Never posts identical content cross-platform. Use when the user wants to distribute content across social platforms."
     },
     {
       "name": "csharp-testing",
@@ -1256,7 +1270,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/customs-trade-compliance/SKILL.md",
       "agentPath": ".agents/skills/customs-trade-compliance/SKILL.md",
-      "description": "Codified customs and trade compliance expertise — HS/HTS tariff classification with GRI rules, commercial invoices and entry documentation, Incoterms 2020, FTA qualification and duty optimization (USMCA, RCEP, FTZs, drawback), denied-party screening, and penalty mitigation across US, EU, UK, and APAC jurisdictions. Use when classifying goods, preparing import/export documentation, screening restricted parties, responding to customs audits or CF-28/penalty notices, or optimizing duties. license: Apache-2.0 homepage: https://github.com/affaan-m/ECC"
+      "description": "Codified customs and trade compliance expertise — HS/HTS tariff classification with GRI rules, commercial invoices and entry documentation, Incoterms 2020, FTA qualification and duty optimization (USMCA, RCEP, FTZs, drawback), denied-party screening, and penalty mitigation across US, EU, UK, and APAC jurisdictions. Use when classifying goods, preparing import/export documentation, screening restricted parties, responding to customs audits or CF-28/penalty notices, or optimizing duties."
     },
     {
       "name": "dart-flutter-patterns",
@@ -1284,7 +1298,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/data-throughput-accelerator/SKILL.md",
       "agentPath": ".agents/skills/data-throughput-accelerator/SKILL.md",
-      "description": "Diagnose and accelerate large data movement — ingestion, backfill, export, ETL, warehouse loading, manifest catch-up, and table synchronization — by isolating the true bottleneck, benchmarking variants, and codifying the fastest path with a hard accounting block proving rows and timestamps cohere. Use when a pipeline or backfill is too slow and must get faster without losing data correctness. license: MIT"
+      "description": "Diagnose and accelerate large data movement — ingestion, backfill, export, ETL, warehouse loading, manifest catch-up, and table synchronization — by isolating the true bottleneck, benchmarking variants, and codifying the fastest path with a hard accounting block proving rows and timestamps cohere. Use when a pipeline or backfill is too slow and must get faster without losing data correctness."
     },
     {
       "name": "database-migrations",
@@ -1298,7 +1312,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/deep-research/SKILL.md",
       "agentPath": ".agents/skills/deep-research/SKILL.md",
-      "description": "Multi-source deep research using firecrawl and exa MCPs. Searches the web, synthesizes findings, and delivers cited reports with source attribution. Use when the user wants thorough research on any topic with evidence and citations. license: MIT"
+      "description": "Multi-source deep research using firecrawl and exa MCPs. Searches the web, synthesizes findings, and delivers cited reports with source attribution. Use when the user wants thorough research on any topic with evidence and citations."
     },
     {
       "name": "deepseek-harness-setup",
@@ -1340,7 +1354,7 @@
       "category": "design-taste",
       "path": "skills/design-taste/design-taste-frontend/SKILL.md",
       "agentPath": ".agents/skills/design-taste-frontend/SKILL.md",
-      "description": "tasteskill v2, the anti-slop frontend skill. Art direction for websites, distilled from a study of   247 curated gallery sites (One Page Love, Awwwards Sites of the Day). Deals researched directions   (idea, composition, type, palette, photographs, section blueprints) from a library, enforces a strict   no-slop house style with a real-browser inspector, and runs a look-and-fix loop on screenshots. Use   this whenever you build, design, redesign, restyle, polish or review a landing page, marketing site,   portfolio, product page, one-pager, hero or any public-facing web page, in any stack (HTML/CSS, React,   Next.js, Vue, Svelte, Astro, Tailwind) — also when the user says a page looks generic, templated,   \"AI-made\", sloppy, or asks to make it look designed, premium, award-level or less like every other   site. Also for app screens: dashboards, admin and analytics views, settings, inboxes and other screens   people work in, with their own run and rules."
+      "description": "tasteskill 2.5.1, the anti-slop frontend design system distilled from gallery web craft: single system, equal edges, real photography/product UI, intentional motion moments, and browser gate checks."
     },
     {
       "name": "dev-team",
@@ -1410,7 +1424,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/dmux-workflows/SKILL.md",
       "agentPath": ".agents/skills/dmux-workflows/SKILL.md",
-      "description": "Multi-agent orchestration using dmux (tmux pane manager for AI agents). Patterns for parallel agent workflows across Claude Code, Codex, OpenCode, and other harnesses. Use when running multiple agent sessions in parallel or coordinating multi-agent development workflows. license: MIT"
+      "description": "Multi-agent orchestration using dmux (tmux pane manager for AI agents). Patterns for parallel agent workflows across Claude Code, Codex, OpenCode, and other harnesses. Use when running multiple agent sessions in parallel or coordinating multi-agent development workflows."
     },
     {
       "name": "docker-patterns",
@@ -1431,7 +1445,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/documentation-lookup/SKILL.md",
       "agentPath": ".agents/skills/documentation-lookup/SKILL.md",
-      "description": "Use up-to-date library and framework docs via Context7 MCP instead of training data. Activates for setup questions, API references, code examples, or when the user names a framework (e.g. React, Next.js, Prisma). license: MIT"
+      "description": "Use up-to-date library and framework docs via Context7 MCP instead of training data. Activates for setup questions, API references, code examples, or when the user names a framework (e.g. React, Next.js, Prisma)."
     },
     {
       "name": "dotnet-patterns",
@@ -1452,7 +1466,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/e2e-testing/SKILL.md",
       "agentPath": ".agents/skills/e2e-testing/SKILL.md",
-      "description": "Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies. Use when writing Playwright tests, structuring page objects, or fixing flaky E2E runs in CI. license: MIT"
+      "description": "Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies. Use when writing Playwright tests, structuring page objects, or fixing flaky E2E runs in CI."
     },
     {
       "name": "ecc-contribution-review",
@@ -1466,7 +1480,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/ecc-conventions/SKILL.md",
       "agentPath": ".agents/skills/ecc-conventions/SKILL.md",
-      "description": "Development conventions and patterns for ECC. JavaScript project with conventional commits. license: MIT"
+      "description": "Development conventions and patterns for ECC. JavaScript project with conventional commits."
     },
     {
       "name": "ecc-guide",
@@ -1492,7 +1506,7 @@
     {
       "name": "ecc-workflow",
       "category": "ecc-workflow",
-      "path": "skills/ecc-workflow/SKILL.md",
+      "path": "skills/ecc-workflow/ecc-workflow/SKILL.md",
       "agentPath": ".agents/skills/ecc-workflow/SKILL.md",
       "description": "Everything Claude Code (ECC) engineering harness and multi-agent workflow system. Use when planning, implementing features, fixing bugs, applying TDD, running code reviews, or orchestrating subagents across Claude Code, Codex, Antigravity, Cursor, and Windsurf."
     },
@@ -1508,7 +1522,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/energy-procurement/SKILL.md",
       "agentPath": ".agents/skills/energy-procurement/SKILL.md",
-      "description": "Procure electricity and natural gas for commercial and industrial facilities: tariff and rate-schedule optimization, demand-charge mitigation, supplier RFPs, fixed/index/block-and-index hedging, renewable PPA and REC evaluation, and sustainability reporting. Use when procuring energy, optimizing utility tariffs, managing demand charges, evaluating PPAs, or building energy budgets and hedge strategies.\" license: Apache-2.0 homepage: https://github.com/affaan-m/ECC"
+      "description": "Procure electricity and natural gas for commercial and industrial facilities: tariff and rate-schedule optimization, demand-charge mitigation, supplier RFPs, fixed/index/block-and-index hedging, renewable PPA and REC evaluation, and sustainability reporting. Use when procuring energy, optimizing utility tariffs, managing demand charges, evaluating PPAs, or building energy budgets and hedge strategies."
     },
     {
       "name": "enterprise-agent-ops",
@@ -1550,7 +1564,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/exa-search/SKILL.md",
       "agentPath": ".agents/skills/exa-search/SKILL.md",
-      "description": "Neural search via Exa MCP for web, code, and company research. Use when the user needs web search, code examples, company intel, people lookup, or AI-powered deep research with Exa's neural search engine. license: MIT"
+      "description": "Neural search via Exa MCP for web, code, and company research. Use when the user needs web search, code examples, company intel, people lookup, or AI-powered deep research with Exa's neural search engine."
     },
     {
       "name": "executing-plans",
@@ -1564,7 +1578,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/fal-ai-media/SKILL.md",
       "agentPath": ".agents/skills/fal-ai-media/SKILL.md",
-      "description": "Unified media generation via fal.ai MCP — image, video, and audio. Covers text-to-image (Nano Banana), text/image-to-video (Seedance, Kling, Veo 3), text-to-speech (CSM-1B), and video-to-audio (ThinkSound). Use when the user wants to generate images, videos, or audio with AI. license: MIT"
+      "description": "Unified media generation via fal.ai MCP — image, video, and audio. Covers text-to-image (Nano Banana), text/image-to-video (Seedance, Kling, Veo 3), text-to-speech (CSM-1B), and video-to-audio (ThinkSound). Use when the user wants to generate images, videos, or audio with AI."
     },
     {
       "name": "fastapi-patterns",
@@ -1627,14 +1641,14 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/frontend-patterns/SKILL.md",
       "agentPath": ".agents/skills/frontend-patterns/SKILL.md",
-      "description": "Frontend development patterns for React, Next.js, state management, performance optimization, and UI best practices. Use when building or reviewing React or Next.js components, state, or render performance. license: MIT"
+      "description": "Frontend development patterns for React, Next.js, state management, performance optimization, and UI best practices. Use when building or reviewing React or Next.js components, state, or render performance."
     },
     {
       "name": "frontend-slides",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/frontend-slides/SKILL.md",
       "agentPath": ".agents/skills/frontend-slides/SKILL.md",
-      "description": "Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files. Use when the user wants to build a presentation, convert a PPT/PPTX to web, or create slides for a talk/pitch. Helps non-designers discover their aesthetic through visual exploration rather than abstract choices. license: MIT"
+      "description": "Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files. Use when the user wants to build a presentation, convert a PPT/PPTX to web, or create slides for a talk/pitch. Helps non-designers discover their aesthetic through visual exploration rather than abstract choices."
     },
     {
       "name": "fsharp-testing",
@@ -1683,14 +1697,14 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/godot-patterns/SKILL.md",
       "agentPath": ".agents/skills/godot-patterns/SKILL.md",
-      "description": "Idiomatic Godot 4 GDScript patterns - static typing, scene and node design, signals, resources, autoloads, input, and lifecycle safety. Use when writing or reviewing GDScript, designing scenes, or deciding where game state should live. origin: ECC"
+      "description": "Idiomatic Godot 4 GDScript patterns - static typing, scene and node design, signals, resources, autoloads, input, and lifecycle safety. Use when writing or reviewing GDScript, designing scenes, or deciding where game state should live."
     },
     {
       "name": "godot-testing",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/godot-testing/SKILL.md",
       "agentPath": ".agents/skills/godot-testing/SKILL.md",
-      "description": "Testing Godot 4 GDScript projects - a zero-dependency headless check scene, gdUnit4 and GUT suites, scene-runner tests, signal assertions, and CI commands. Use when adding tests to a Godot project, setting up CI, or proving a change did not break the game. origin: ECC"
+      "description": "Testing Godot 4 GDScript projects - a zero-dependency headless check scene, gdUnit4 and GUT suites, scene-runner tests, signal assertions, and CI commands. Use when adding tests to a Godot project, setting up CI, or proving a change did not break the game."
     },
     {
       "name": "golang-patterns",
@@ -1723,16 +1737,16 @@
     {
       "name": "gtfobins",
       "category": "privilege-escalation",
-      "path": "skills/gtfobins/SKILL.md",
+      "path": "skills/privilege-escalation/gtfobins/SKILL.md",
       "agentPath": ".agents/skills/gtfobins/SKILL.md",
-      "description": "Curated GTFOBins reference of Unix-like executables for bypassing local security restrictions (SUID/sudo abuse, bind/reverse shell, exfiltration) on owner-authorized systems. References GTFOBins externally (GPL-3.0); no content copied into REA_Skill (MIT). Owner-authorized, defensive security auditing only."
+      "description": "GTFOBins — curated reference of Unix-like executables that can bypass local security restrictions (privilege escalation, post-exploitation). Owner-authorized defensive auditing only; references GTFOBins externally (GPL-3.0), no content copied."
     },
     {
       "name": "hacktricks",
       "category": "pentest-tricks",
-      "path": "skills/hacktricks/SKILL.md",
+      "path": "skills/pentest-tricks/hacktricks/SKILL.md",
       "agentPath": ".agents/skills/hacktricks/SKILL.md",
-      "description": "Pentesting tricks and techniques from CTFs, real-world apps, and security research covering web, network, AD, cloud, mobile, reversing, WiFi, IoT, and CTF methodology for owner-authorized auditing. References HackTricks externally; no content copied into REA_Skill (MIT)."
+      "description": "HackTricks — pentesting tricks and techniques from CTFs, real-world apps, and security research (book.hacktricks.xyz). Covers web, network, AD, cloud, mobile, reversing, and more. Referenced externally only, no content copied."
     },
     {
       "name": "healthcare-cdss-patterns",
@@ -1844,7 +1858,7 @@
       "category": "design-taste",
       "path": "skills/design-taste/impeccable/SKILL.md",
       "agentPath": ".agents/skills/impeccable/SKILL.md",
-      "description": "Design vocabulary and quality enforcement system for AI coding agents. Use to steer design with commands like polish, bolder, quieter, critique, and audit — catching AI slop before it ships. Features 24 commands including live iteration, scored UX reviews, technical quality audits, and accessibility/performance hardening. Works with Claude Code, Cursor, Codex, Gemini CLI, Grok Build, Google Antigravity, and 10+ other coding agents."
+      "description": "Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks."
     },
     {
       "name": "inherit-legacy-style",
@@ -1865,21 +1879,21 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/inventory-demand-planning/SKILL.md",
       "agentPath": ".agents/skills/inventory-demand-planning/SKILL.md",
-      "description": "Codified demand planning expertise for multi-location retailers: demand forecasting method selection, ABC/XYZ segmentation, safety stock and reorder-point optimization, promotional lift and post-promo dip estimation, and seasonal transition and markdown timing. Use when forecasting demand, setting safety stock, planning replenishment, managing promotions, or optimizing inventory levels.\" license: Apache-2.0 homepage: https://github.com/affaan-m/ECC"
+      "description": "Codified demand planning expertise for multi-location retailers: demand forecasting method selection, ABC/XYZ segmentation, safety stock and reorder-point optimization, promotional lift and post-promo dip estimation, and seasonal transition and markdown timing. Use when forecasting demand, setting safety stock, planning replenishment, managing promotions, or optimizing inventory levels."
     },
     {
       "name": "investor-materials",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/investor-materials/SKILL.md",
       "agentPath": ".agents/skills/investor-materials/SKILL.md",
-      "description": "Create and update pitch decks, one-pagers, investor memos, accelerator applications, financial models, and fundraising materials. Use when the user needs investor-facing documents, projections, use-of-funds tables, milestone plans, or materials that must stay internally consistent across multiple fundraising assets. license: MIT"
+      "description": "Create and update pitch decks, one-pagers, investor memos, accelerator applications, financial models, and fundraising materials. Use when the user needs investor-facing documents, projections, use-of-funds tables, milestone plans, or materials that must stay internally consistent across multiple fundraising assets."
     },
     {
       "name": "investor-outreach",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/investor-outreach/SKILL.md",
       "agentPath": ".agents/skills/investor-outreach/SKILL.md",
-      "description": "Draft cold emails, warm intro blurbs, follow-ups, update emails, and investor communications for fundraising. Use when the user wants outreach to angels, VCs, strategic investors, or accelerators and needs concise, personalized, investor-facing messaging. license: MIT"
+      "description": "Draft cold emails, warm intro blurbs, follow-ups, update emails, and investor communications for fundraising. Use when the user wants outreach to angels, VCs, strategic investors, or accelerators and needs concise, personalized, investor-facing messaging."
     },
     {
       "name": "ios-icon-gen",
@@ -2040,7 +2054,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/latency-critical-systems/SKILL.md",
       "agentPath": ".agents/skills/latency-critical-systems/SKILL.md",
-      "description": "Optimize and verify latency-sensitive systems — realtime dashboards, market data feeds, streaming agents, execution gateways, queues, and caches — by tracking p50/p95/p99 latency, freshness age, and queue depth, mapping hot paths, and running live readbacks. Use when p95 latency, throughput, or data freshness matters. license: MIT"
+      "description": "Optimize and verify latency-sensitive systems — realtime dashboards, market data feeds, streaming agents, execution gateways, queues, and caches — by tracking p50/p95/p99 latency, freshness age, and queue depth, mapping hot paths, and running live readbacks. Use when p95 latency, throughput, or data freshness matters."
     },
     {
       "name": "lead-intelligence",
@@ -2054,7 +2068,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/leanrea/SKILL.md",
       "agentPath": ".agents/skills/leanrea/SKILL.md",
-      "description": "Reverse engineers shipped software with bounded local CLI inspection. Covers PE headers, Electron archives, custom binary formats, SQLite databases, and JavaScript bundles while separating observed evidence from inference. origin: ECC"
+      "description": "Reverse engineers shipped software with bounded local CLI inspection. Covers PE headers, Electron archives, custom binary formats, SQLite databases, and JavaScript bundles while separating observed evidence from inference."
     },
     {
       "name": "lightpanda",
@@ -2089,7 +2103,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/logistics-exception-management/SKILL.md",
       "agentPath": ".agents/skills/logistics-exception-management/SKILL.md",
-      "description": "Codified freight-exception handling expertise for shipment delays, damages, losses, shortages, and carrier disputes, with escalation protocols, carrier-specific behaviors by mode, claims procedures, and eat-the-cost vs fight-the-claim judgment frameworks. Use when handling shipping exceptions, freight claims, delivery issues, or carrier disputes. license: Apache-2.0 homepage: https://github.com/affaan-m/ECC"
+      "description": "Codified freight-exception handling expertise for shipment delays, damages, losses, shortages, and carrier disputes, with escalation protocols, carrier-specific behaviors by mode, claims procedures, and eat-the-cost vs fight-the-claim judgment frameworks. Use when handling shipping exceptions, freight claims, delivery issues, or carrier disputes."
     },
     {
       "name": "loop-design-check",
@@ -2103,7 +2117,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/mailtrap-email-integration/SKILL.md",
       "agentPath": ".agents/skills/mailtrap-email-integration/SKILL.md",
-      "description": "Guides agents through integrating transactional email sending via Mailtrap's Email API, including sandbox testing, domain verification, and API authentication. Use when implementing email-sending features, debugging delivery issues, or setting up safe dev/staging email testing. origin: ECC"
+      "description": "Guides agents through integrating transactional email sending via Mailtrap's Email API, including sandbox testing, domain verification, and API authentication. Use when implementing email-sending features, debugging delivery issues, or setting up safe dev/staging email testing."
     },
     {
       "name": "make-interfaces-feel-better",
@@ -2124,7 +2138,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/market-research/SKILL.md",
       "agentPath": ".agents/skills/market-research/SKILL.md",
-      "description": "Conduct market research, competitive analysis, investor due diligence, and industry intelligence with source attribution and decision-oriented summaries. Use when the user wants market sizing, competitor comparisons, fund research, technology scans, or research that informs business decisions. license: MIT"
+      "description": "Conduct market research, competitive analysis, investor due diligence, and industry intelligence with source attribution and decision-oriented summaries. Use when the user wants market sizing, competitor comparisons, fund research, technology scans, or research that informs business decisions."
     },
     {
       "name": "marketing-campaign",
@@ -2145,14 +2159,14 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/mcp-dependency-review/SKILL.md",
       "agentPath": ".agents/skills/mcp-dependency-review/SKILL.md",
-      "description": "Statically review MCP configuration for mutable package references before approval or CI, without executing discovered MCP servers. Use when reviewing .mcp.json, Cursor, VS Code, Claude, Windsurf, or other repo-scoped MCP config. license: MIT"
+      "description": "Statically review MCP configuration for mutable package references before approval or CI, without executing discovered MCP servers. Use when reviewing .mcp.json, Cursor, VS Code, Claude, Windsurf, or other repo-scoped MCP config."
     },
     {
       "name": "mcp-server-patterns",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/mcp-server-patterns/SKILL.md",
       "agentPath": ".agents/skills/mcp-server-patterns/SKILL.md",
-      "description": "Build MCP servers with Node/TypeScript SDK — tools, resources, prompts, Zod validation, stdio vs Streamable HTTP. Use Context7 or official MCP docs for latest API. Use when building or debugging an MCP server — tools, resources, prompts, validation, or transport choice. license: MIT"
+      "description": "Build MCP servers with Node/TypeScript SDK — tools, resources, prompts, Zod validation, stdio vs Streamable HTTP. Use Context7 or official MCP docs for latest API. Use when building or debugging an MCP server — tools, resources, prompts, validation, or transport choice."
     },
     {
       "name": "messages-ops",
@@ -2166,7 +2180,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/ml-adoption-playbook/SKILL.md",
       "agentPath": ".agents/skills/ml-adoption-playbook/SKILL.md",
-      "description": "End-to-end methodology for AI agents and software engineers to add machine learning algorithms to existing non-ML codebases. Covers problem framing, data readiness, architectural decoupling, and baseline model integration. Use when adding a machine learning capability to a codebase that has none, from problem framing through a baseline model. origin: ECC"
+      "description": "End-to-end methodology for AI agents and software engineers to add machine learning algorithms to existing non-ML codebases. Covers problem framing, data readiness, architectural decoupling, and baseline model integration. Use when adding a machine learning capability to a codebase that has none, from problem framing through a baseline model."
     },
     {
       "name": "mle-workflow",
@@ -2180,35 +2194,35 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/module-governance/SKILL.md",
       "agentPath": ".agents/skills/module-governance/SKILL.md",
-      "description": "Establish or maintain a business module's local agent instructions, domain-context links, and interface ownership when implementing a new module or changing its responsibilities. Reuse project-level rules and existing ECC workflows; ordinary bug fixes, styling, and read-only design discussions do not start module documentation setup."
+      "description": ">-"
     },
     {
       "name": "module-regression",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/module-regression/SKILL.md",
       "agentPath": ".agents/skills/module-regression/SKILL.md",
-      "description": "Govern cross-module regression in large repositories with a REGRESSION.md ledger that records each module's downstream consumers and executable acceptance command. After a change, run the changed module and every affected downstream command, and use observed exit codes as regression evidence under the project's delivery policy. Use for module regression, regression ledgers, impact audits, downstream verification, and changes where modifying A may break B."
+      "description": ">-"
     },
     {
       "name": "motion-advanced",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/motion-advanced/SKILL.md",
       "agentPath": ".agents/skills/motion-advanced/SKILL.md",
-      "description": "Advanced motion patterns for React / Next.js — drag & drop, gestures, text animations, SVG path drawing, custom hooks, imperative sequences (useAnimate), loaders, and the full API decision tree. Requires motion-foundations. Use when building drag and drop, gestures, text or SVG animation, or imperative animation sequences in React or Next.js. tags: [motion, animation, advanced, gestures, svg] category: frontend author: jeff"
+      "description": "Advanced motion patterns for React / Next.js — drag & drop, gestures, text animations, SVG path drawing, custom hooks, imperative sequences (useAnimate), loaders, and the full API decision tree. Requires motion-foundations. Use when building drag and drop, gestures, text or SVG animation, or imperative animation sequences in React or Next.js."
     },
     {
       "name": "motion-foundations",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/motion-foundations/SKILL.md",
       "agentPath": ".agents/skills/motion-foundations/SKILL.md",
-      "description": "Motion tokens, spring presets, performance rules, device adaptation, accessibility enforcement, and SSR safety for React / Next.js using motion/react. Foundation layer — all other motion skills depend on this. Use when setting up motion tokens, spring presets, reduced-motion handling, or SSR-safe animation in React or Next.js. tags: [motion, animation, performance, accessibility] category: frontend author: jeff"
+      "description": "Motion tokens, spring presets, performance rules, device adaptation, accessibility enforcement, and SSR safety for React / Next.js using motion/react. Foundation layer — all other motion skills depend on this. Use when setting up motion tokens, spring presets, reduced-motion handling, or SSR-safe animation in React or Next.js."
     },
     {
       "name": "motion-patterns",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/motion-patterns/SKILL.md",
       "agentPath": ".agents/skills/motion-patterns/SKILL.md",
-      "description": "Production-ready animation patterns for React / Next.js — button, modal, toast, stagger, page transitions, exit animations, scroll, and layout — built on motion-foundations tokens and springs. Use when animating a specific UI element in React or Next.js — button, modal, toast, stagger, page transition, or scroll. tags: [motion, animation, ui-patterns] category: frontend author: jeff"
+      "description": "Production-ready animation patterns for React / Next.js — button, modal, toast, stagger, page transitions, exit animations, scroll, and layout — built on motion-foundations tokens and springs. Use when animating a specific UI element in React or Next.js — button, modal, toast, stagger, page transition, or scroll."
     },
     {
       "name": "mybatis-patterns",
@@ -2278,7 +2292,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/nextjs-turbopack/SKILL.md",
       "agentPath": ".agents/skills/nextjs-turbopack/SKILL.md",
-      "description": "Next.js 16+ and Turbopack — incremental bundling, FS caching, dev speed, and when to use Turbopack vs webpack. license: MIT"
+      "description": "Next.js 16+ and Turbopack — incremental bundling, FS caching, dev speed, and when to use Turbopack vs webpack."
     },
     {
       "name": "nodejs-keccak256",
@@ -2922,14 +2936,14 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/osint-investigation/SKILL.md",
       "agentPath": ".agents/skills/osint-investigation/SKILL.md",
-      "description": "Sparse-clue OSINT investigation methodology for extracting overlooked leads, connecting fragmented evidence, and testing explanations across sources. Use for multi-step CTF challenges, image/video geolocation, event reconstruction, public-account and entity verification, artifact interpretation, infrastructure research, or stalled investigations. license: CC-BY-SA-4.0"
+      "description": "Sparse-clue OSINT investigation methodology for extracting overlooked leads, connecting fragmented evidence, and testing explanations across sources. Use for multi-step CTF challenges, image/video geolocation, event reconstruction, public-account and entity verification, artifact interpretation, infrastructure research, or stalled investigations."
     },
     {
       "name": "parallel-execution-optimizer",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/parallel-execution-optimizer/SKILL.md",
       "agentPath": ".agents/skills/parallel-execution-optimizer/SKILL.md",
-      "description": "Speed up a task by turning it into a dependency graph of parallel lanes with a lane matrix, batched reads and checks, write surfaces isolated by file, worktree, branch, or service, and a final verification table. Use when the user wants a task done much faster through parallel work, concurrent agents, batched tool calls, isolated worktrees, many independent verification lanes, or bounded homogeneous work that reuses shared preparation while record operations remain sequential, without losing correctness. license: MIT"
+      "description": "Speed up a task by turning it into a dependency graph of parallel lanes with a lane matrix, batched reads and checks, write surfaces isolated by file, worktree, branch, or service, and a final verification table. Use when the user wants a task done much faster through parallel work, concurrent agents, batched tool calls, isolated worktrees, many independent verification lanes, or bounded homogeneous work that reuses shared preparation while record operations remain sequential, without losing correctness."
     },
     {
       "name": "payloads-api-key-leaks",
@@ -3056,6 +3070,13 @@
       "path": "skills/payloads-research/payloads-dom-clobbering/SKILL.md",
       "agentPath": ".agents/skills/payloads-dom-clobbering/SKILL.md",
       "description": "DOM Clobbering is a technique where global variables can be overwritten or 'clobbered' by naming HTML elements with certain IDs or names. This can cause unexpected behavior in scripts and potentially lead to security vulnerabilities. - Comprehensive List of DOM Clobbering Payloads for Mobile and Desktop Web Browsers - A web-based tool designed for testing various HTML parsers and sanitizers. -..."
+    },
+    {
+      "name": "payloads-dos",
+      "category": "payloads-web",
+      "path": "skills/payloads-web/payloads-dos/SKILL.md",
+      "agentPath": ".agents/skills/payloads-dos/SKILL.md",
+      "description": "Denial of Service (DoS) and application-layer availability stress patterns from PayloadsAllTheThings covering algorithmic complexity, zip/XML bombs, regex backtracking (ReDoS), oversized payload handling, and resource exhaustion defenses for authorized load and resilience testing."
     },
     {
       "name": "payloads-encoding",
@@ -3461,7 +3482,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/product-capability/SKILL.md",
       "agentPath": ".agents/skills/product-capability/SKILL.md",
-      "description": "Translate PRD intent, roadmap asks, or product discussions into an implementation-ready capability plan that exposes constraints, invariants, interfaces, and unresolved decisions before multi-service work starts. Use when the user needs an ECC-native PRD-to-SRS lane instead of vague planning prose. license: MIT"
+      "description": "Translate PRD intent, roadmap asks, or product discussions into an implementation-ready capability plan that exposes constraints, invariants, interfaces, and unresolved decisions before multi-service work starts. Use when the user needs an ECC-native PRD-to-SRS lane instead of vague planning prose."
     },
     {
       "name": "product-lens",
@@ -3482,7 +3503,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/production-scheduling/SKILL.md",
       "agentPath": ".agents/skills/production-scheduling/SKILL.md",
-      "description": "Codified expertise for production scheduling, job sequencing, line balancing, changeover optimization, and bottleneck resolution in discrete and batch manufacturing. Informed by production schedulers with 15+ years experience. Includes TOC/drum-buffer-rope, SMED, OEE analysis, disruption response frameworks, and ERP/MES interaction patterns. Use when scheduling production, resolving bottlenecks, optimizing changeovers, responding to disruptions, or balancing manufacturing lines. license: Apache-2.0 homepage: https://github.com/affaan-m/ECC"
+      "description": "Codified expertise for production scheduling, job sequencing, line balancing, changeover optimization, and bottleneck resolution in discrete and batch manufacturing. Informed by production schedulers with 15+ years experience. Includes TOC/drum-buffer-rope, SMED, OEE analysis, disruption response frameworks, and ERP/MES interaction patterns. Use when scheduling production, resolving bottlenecks, optimizing changeovers, responding to disruptions, or balancing manufacturing lines."
     },
     {
       "name": "project-flow-ops",
@@ -3496,7 +3517,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/prompt-caching-strategy/SKILL.md",
       "agentPath": ".agents/skills/prompt-caching-strategy/SKILL.md",
-      "description": "Optimize LLM prompt caching hit rate to reduce API costs and improve latency.   Analyzes prompt structure, identifies cacheable vs non-cacheable content,   and recommends restructuring to maximize cache reuse.   TRIGGER when: user says \"prompt cache\", \"cache hit rate\", \"reduce LLM cost\",   \"optimize token usage\", \"cheaper LLM calls\", or asks about prompt caching   strategies for OpenAI/Anthropic/other providers.   DO NOT TRIGGER when: user just wants to optimize a single prompt's quality   (use prompt-optimizer instead), or asks about general caching infrastructure."
+      "description": ">-"
     },
     {
       "name": "prompt-optimizer",
@@ -3531,7 +3552,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/quality-nonconformance/SKILL.md",
       "agentPath": ".agents/skills/quality-nonconformance/SKILL.md",
-      "description": "Quality control and non-conformance management for regulated manufacturing (FDA 21 CFR 820, IATF 16949, AS9100): NCR lifecycle and disposition, 5-Why/Ishikawa/fault-tree/8D root cause analysis, CAPA systems, SPC interpretation, AQL sampling, and supplier quality audits. Use when investigating non-conformances, performing root cause analysis, managing CAPAs, interpreting SPC data, or handling supplier quality issues.\" license: Apache-2.0 homepage: https://github.com/affaan-m/ECC"
+      "description": "Quality control and non-conformance management for regulated manufacturing (FDA 21 CFR 820, IATF 16949, AS9100): NCR lifecycle and disposition, 5-Why/Ishikawa/fault-tree/8D root cause analysis, CAPA systems, SPC interpretation, AQL sampling, and supplier quality audits. Use when investigating non-conformances, performing root cause analysis, managing CAPAs, interpreting SPC data, or handling supplier quality issues."
     },
     {
       "name": "quarkus-patterns",
@@ -3566,14 +3587,14 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/rails-patterns/SKILL.md",
       "agentPath": ".agents/skills/rails-patterns/SKILL.md",
-      "description": "Ruby on Rails framework patterns for Rails 7.1+ and 8.x apps. Covers the directory contract, skinny controllers with service objects, form objects, query objects, idiomatic ActiveRecord, background jobs, ViewComponent, Hotwire, and the Rails 8 Solid stack. Use when building or reviewing Rails apps, controllers, models, services, jobs, or views. origin: community"
+      "description": "Ruby on Rails framework patterns for Rails 7.1+ and 8.x apps. Covers the directory contract, skinny controllers with service objects, form objects, query objects, idiomatic ActiveRecord, background jobs, ViewComponent, Hotwire, and the Rails 8 Solid stack. Use when building or reviewing Rails apps, controllers, models, services, jobs, or views."
     },
     {
       "name": "rails-security",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/rails-security/SKILL.md",
       "agentPath": ".agents/skills/rails-security/SKILL.md",
-      "description": "Ruby on Rails security practices for Rails 7.1+ and 8.x apps. Covers production configuration, authentication, authorization, strong parameters, SQL injection, XSS and output escaping, CSRF, file uploads, API security, credentials, untrusted boundaries, and dependency scanning. Use when reviewing or writing Rails authentication, authorization, input handling, uploads, or deployment configuration. origin: community"
+      "description": "Ruby on Rails security practices for Rails 7.1+ and 8.x apps. Covers production configuration, authentication, authorization, strong parameters, SQL injection, XSS and output escaping, CSRF, file uploads, API security, credentials, untrusted boundaries, and dependency scanning. Use when reviewing or writing Rails authentication, authorization, input handling, uploads, or deployment configuration."
     },
     {
       "name": "ralphinho-rfc-pipeline",
@@ -3594,7 +3615,14 @@
       "category": "rea-core",
       "path": "skills/rea-core/rea-anti-evasion/SKILL.md",
       "agentPath": ".agents/skills/rea-anti-evasion/SKILL.md",
-      "description": "Counter-Anti-REA detection, deobfuscation, budget-trap neutralization, and runtime evidence verification against anti-reverse-engineering suites (BLA, AREA, ANTI-REA, Anti-REA Forge, DeRea)."
+      "description": "Counter-Anti-REA detection, deobfuscation, budget-trap neutralization, and runtime evidence verification against anti-reverse-engineering suites including BLA (Blind LLM Agents), AREA (Anti-Reverse-Engineer-Anything), ANTI-REA (Polymorphic Rust VM), Anti-REA Forge, and DeRea. Use whenever a target artifact appears obfuscated, packed, VM-protected, bloated with decoy symbols/exports, guarded by anti-debug/anti-Frida checks, or causes REA MCP tools to hit limits, return incomplete coverage, or emit suspicious decoy findings."
+    },
+    {
+      "name": "rea-artifact-format",
+      "category": "rea-core",
+      "path": "skills/rea-core/rea-artifact-format/SKILL.md",
+      "agentPath": ".agents/skills/rea-artifact-format/SKILL.md",
+      "description": "Add or change a file format that inspect_artifact recognizes and extract_artifact extracts, such as a firmware image, ROM or compiled program container; not for provider-backed native analysis."
     },
     {
       "name": "rea-binary-disassembly",
@@ -3602,6 +3630,13 @@
       "path": "skills/rea-core/rea-binary-disassembly/SKILL.md",
       "agentPath": ".agents/skills/rea-binary-disassembly/SKILL.md",
       "description": "Complete Windows (PE .exe/.dll/.sys/.msi), Linux (ELF .so/.ko/.deb/.rpm/.AppImage/.snap), and macOS (Mach-O .dylib/.app) static & dynamic binary reverse engineering, unpacking, decompilation, and behavioral tracing using REA MCP, Ghidra, IDA, Rizin/Cutter, x64dbg, WinDbg, GDB (pwndbg/GEF), ILSpy/dnSpyEx, strace/ltrace, and ProcMon."
+    },
+    {
+      "name": "rea-bug-fix",
+      "category": "rea-core",
+      "path": "skills/rea-core/rea-bug-fix/SKILL.md",
+      "agentPath": ".agents/skills/rea-bug-fix/SKILL.md",
+      "description": "Fix a reproduced REA defect at its owning boundary; use when a tool, contract, recovery, lifecycle, or result is wrong, not for new features or suite-wide CI audits."
     },
     {
       "name": "rea-changelog-update",
@@ -3720,7 +3755,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/react-native-patterns/SKILL.md",
       "agentPath": ".agents/skills/react-native-patterns/SKILL.md",
-      "description": "React Native and Expo app patterns — Expo Router navigation, state separation (server/client/route/form), TanStack Query data fetching with Zod, performant lists, NativeWind/StyleSheet styling, native APIs, and secure storage. Use when building or editing React Native / Expo screens, components, navigation, or data layers. origin: ECC"
+      "description": "React Native and Expo app patterns — Expo Router navigation, state separation (server/client/route/form), TanStack Query data fetching with Zod, performant lists, NativeWind/StyleSheet styling, native APIs, and secure storage. Use when building or editing React Native / Expo screens, components, navigation, or data layers."
     },
     {
       "name": "react-patterns",
@@ -3762,7 +3797,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/recursive-decision-ledger/SKILL.md",
       "agentPath": ".agents/skills/recursive-decision-ledger/SKILL.md",
-      "description": "Run repeated rollouts (\"Prime Gauss\" style recursive prompting) while keeping an append-only decision ledger of trials, marks, coherence checks, and promotion gates, so recursive confidence never auto-approves live trading, deploy, or destructive actions. Use when the user asks for repeated rollouts, marked decision processes, high-dimensional search, stochastic optimization, local-optima exploration, ensemble comparison, or recursive reasoning with a visible evidence trail. license: MIT"
+      "description": "Run repeated rollouts (\"Prime Gauss\" style recursive prompting) while keeping an append-only decision ledger of trials, marks, coherence checks, and promotion gates, so recursive confidence never auto-approves live trading, deploy, or destructive actions. Use when the user asks for repeated rollouts, marked decision processes, high-dimensional search, stochastic optimization, local-optima exploration, ensemble comparison, or recursive reasoning with a visible evidence trail."
     },
     {
       "name": "redis-patterns",
@@ -3811,14 +3846,14 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/returns-reverse-logistics/SKILL.md",
       "agentPath": ".agents/skills/returns-reverse-logistics/SKILL.md",
-      "description": "Codified expertise for returns authorization, receipt and inspection, disposition decisions, refund processing, fraud detection, and warranty claims management. Informed by returns operations managers with 15+ years experience. Includes grading frameworks, disposition economics, fraud pattern recognition, and vendor recovery processes. Use when handling product returns, reverse logistics, refund decisions, return fraud detection, or warranty claims. license: Apache-2.0 homepage: https://github.com/affaan-m/ECC"
+      "description": "Codified expertise for returns authorization, receipt and inspection, disposition decisions, refund processing, fraud detection, and warranty claims management. Informed by returns operations managers with 15+ years experience. Includes grading frameworks, disposition economics, fraud pattern recognition, and vendor recovery processes. Use when handling product returns, reverse logistics, refund decisions, return fraud detection, or warranty claims."
     },
     {
       "name": "reverse-engineer-anything",
       "category": "rea-core",
       "path": "skills/rea-core/reverse-engineer-anything/SKILL.md",
       "agentPath": ".agents/skills/reverse-engineer-anything/SKILL.md",
-      "description": "Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web applications from a live instance or a capture. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip REA for ordinary source-repository architecture analysis."
+      "description": "Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web applications from a live instance or a capture, and of Linux desktop apps with a task from a request. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip REA for ordinary source-repository architecture analysis."
     },
     {
       "name": "roundhouse-x402",
@@ -3923,7 +3958,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/security-review/SKILL.md",
       "agentPath": ".agents/skills/security-review/SKILL.md",
-      "description": "Use this skill when adding authentication, handling user input, working with secrets, creating API endpoints, or implementing payment/sensitive features. Provides comprehensive security checklist and patterns. license: MIT"
+      "description": "Use this skill when adding authentication, handling user input, working with secrets, creating API endpoints, or implementing payment/sensitive features. Provides comprehensive security checklist and patterns."
     },
     {
       "name": "security-scan",
@@ -4028,14 +4063,14 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/strategic-compact/SKILL.md",
       "agentPath": ".agents/skills/strategic-compact/SKILL.md",
-      "description": "Suggests manual context compaction at logical intervals to preserve context through task phases rather than arbitrary auto-compaction. Use when a session is approaching a context limit and a task phase is a natural place to compact. license: MIT"
+      "description": "Suggests manual context compaction at logical intervals to preserve context through task phases rather than arbitrary auto-compaction. Use when a session is approaching a context limit and a task phase is a natural place to compact."
     },
     {
       "name": "strix",
       "category": "ai-pentest",
-      "path": "skills/strix/SKILL.md",
+      "path": "skills/ai-pentest/strix/SKILL.md",
       "agentPath": ".agents/skills/strix/SKILL.md",
-      "description": "Autonomous AI penetration testing agent that finds and fixes vulnerabilities in your own applications and web services using the Strix AI pentest agent (usestrix/strix). Owner-authorized, defensive security auditing only."
+      "description": "Autonomous AI penetration testing skill that finds and fixes vulnerabilities in your own applications and web services using the Strix AI pentest agent (usestrix/strix). Owner-authorized, defensive security auditing only."
     },
     {
       "name": "subagent-driven-development",
@@ -4091,7 +4126,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/taste/SKILL.md",
       "agentPath": ".agents/skills/taste/SKILL.md",
-      "description": "Creative-direction layer for music videos and short-form edits in the angelcore / cloud-trance / hyperpop family — a named-genre aesthetic vocabulary, mood + color + light system, beat-synced editing grammar, and a pipeline chaining ECC's video skills from b-roll generation to distribution. Use when a video must feel intentional rather than merely functional — music videos, fancams, moodboard-driven reels, or giving AI-generated b-roll a coherent visual direction. origin: ECC"
+      "description": "Creative-direction layer for music videos and short-form edits in the angelcore / cloud-trance / hyperpop family — a named-genre aesthetic vocabulary, mood + color + light system, beat-synced editing grammar, and a pipeline chaining ECC's video skills from b-roll generation to distribution. Use when a video must feel intentional rather than merely functional — music videos, fancams, moodboard-driven reels, or giving AI-generated b-roll a coherent visual direction."
     },
     {
       "name": "taste-application",
@@ -4119,7 +4154,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/tdd-workflow/SKILL.md",
       "agentPath": ".agents/skills/tdd-workflow/SKILL.md",
-      "description": "Use this skill when writing new features, fixing bugs, or refactoring code. Enforces test-driven development with 80%+ coverage including unit, integration, and E2E tests. license: MIT"
+      "description": "Use this skill when writing new features, fixing bugs, or refactoring code. Enforces test-driven development with 80%+ coverage including unit, integration, and E2E tests."
     },
     {
       "name": "team-agent-orchestration",
@@ -4213,6 +4248,27 @@
       "description": "Use for UI design and implementation work to avoid generic AI-looking interfaces. Provides anti-slop rules, a required discovery phase before coding, and guidance for layout, typography, color, motion, accessibility, dashboards, tables, landing pages, theming, and polish. Trigger when editing UI code or reviewing and refining components, pages, screens, layouts, animations, responsive behavior, or design systems."
     },
     {
+      "name": "ui-craft-dense-dashboard",
+      "category": "design-taste",
+      "path": "skills/design-taste/ui-craft-dense-dashboard/SKILL.md",
+      "agentPath": ".agents/skills/ui-craft-dense-dashboard/SKILL.md",
+      "description": "Dense dashboard / admin / Bloomberg / Retool / data-heavy internal tools. Locked knobs: CRAFT=7, MOTION=3, DENSITY=9. IBM Plex + mono numbers, semantic palette, 4/8px grid, sparklines, tabular-nums. Trigger on: dashboard, admin panel, data-dense, analytics, Bloomberg-like, Retool-like."
+    },
+    {
+      "name": "ui-craft-editorial",
+      "category": "design-taste",
+      "path": "skills/design-taste/ui-craft-editorial/SKILL.md",
+      "agentPath": ".agents/skills/ui-craft-editorial/SKILL.md",
+      "description": "Editorial / magazine / long-form / Medium / Substack / content-heavy UIs. Locked knobs: CRAFT=9, MOTION=4, DENSITY=3. Serif display + humanist body, wide reading column, drop caps, OpenType. Trigger on: editorial, magazine, long-form, blog, Medium-like, Substack-like."
+    },
+    {
+      "name": "ui-craft-minimal",
+      "category": "design-taste",
+      "path": "skills/design-taste/ui-craft-minimal/SKILL.md",
+      "agentPath": ".agents/skills/ui-craft-minimal/SKILL.md",
+      "description": "Minimal / clean / Linear / Notion / Vercel / whitespace-heavy UIs. Locked knobs: CRAFT=8, MOTION=3, DENSITY=2. Monochrome + one accent, Inter/Geist, hairline borders over shadows. Trigger on: minimal, clean, Linear-like, Notion-like, Vercel-like, whitespace-heavy."
+    },
+    {
       "name": "ui-demo",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/ui-demo/SKILL.md",
@@ -4301,7 +4357,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/unified-memory/SKILL.md",
       "agentPath": ".agents/skills/unified-memory/SKILL.md",
-      "description": "Share durable, inspectable context and handoffs between Claude, Codex, Hermes, Cursor, OpenCode, and other agents through the local ECC Memory Vault. Use when an agent must save work state, transfer context, resume another agent's task, or search shared project knowledge. license: MIT"
+      "description": "Share durable, inspectable context and handoffs between Claude, Codex, Hermes, Cursor, OpenCode, and other agents through the local ECC Memory Vault. Use when an agent must save work state, transfer context, resume another agent's task, or search shared project knowledge."
     },
     {
       "name": "unified-notifications-ops",
@@ -4336,14 +4392,14 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/verification-loop/SKILL.md",
       "agentPath": ".agents/skills/verification-loop/SKILL.md",
-      "description": "A comprehensive verification system for Claude Code sessions. Use when verifying a Claude Code session's work before claiming it is complete.\" license: MIT"
+      "description": "A comprehensive verification system for Claude Code sessions. Use when verifying a Claude Code session's work before claiming it is complete."
     },
     {
       "name": "video-editing",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/video-editing/SKILL.md",
       "agentPath": ".agents/skills/video-editing/SKILL.md",
-      "description": "AI-assisted video editing workflows for cutting, structuring, and augmenting real footage. Covers the full pipeline from raw capture through FFmpeg, Remotion, ElevenLabs, fal.ai, and final polish in Descript or CapCut. Use when the user wants to edit video, cut footage, create vlogs, or build video content. license: MIT"
+      "description": "AI-assisted video editing workflows for cutting, structuring, and augmenting real footage. Covers the full pipeline from raw capture through FFmpeg, Remotion, ElevenLabs, fal.ai, and final polish in Descript or CapCut. Use when the user wants to edit video, cut footage, create vlogs, or build video content."
     },
     {
       "name": "videodb",
@@ -4371,7 +4427,7 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/vue-patterns/SKILL.md",
       "agentPath": ".agents/skills/vue-patterns/SKILL.md",
-      "description": "Vue.js 3 Composition API patterns, component architecture, reactivity best practices, Pinia state management, Vue Router navigation, and Nuxt SSR patterns. Activates for Vue, Nuxt, Vite, or Pinia projects. Use when building or reviewing Vue 3, Nuxt, or Pinia code — Composition API, reactivity, or router navigation. origin: ECC"
+      "description": "Vue.js 3 Composition API patterns, component architecture, reactivity best practices, Pinia state management, Vue Router navigation, and Nuxt SSR patterns. Activates for Vue, Nuxt, Vite, or Pinia projects. Use when building or reviewing Vue 3, Nuxt, or Pinia code — Composition API, reactivity, or router navigation."
     },
     {
       "name": "web-perimeter-owasp-2025-audit",
@@ -4420,14 +4476,14 @@
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/x-api/SKILL.md",
       "agentPath": ".agents/skills/x-api/SKILL.md",
-      "description": "X/Twitter API integration for posting tweets, threads, reading timelines, search, and analytics. Covers OAuth auth patterns, rate limits, and platform-native content posting. Use when the user wants to interact with X programmatically. license: MIT"
+      "description": "X/Twitter API integration for posting tweets, threads, reading timelines, search, and analytics. Covers OAuth auth patterns, rate limits, and platform-native content posting. Use when the user wants to interact with X programmatically."
     },
     {
       "name": "yoruba-localization-testing",
       "category": "ecc-workflow",
       "path": "skills/ecc-workflow/yoruba-localization-testing/SKILL.md",
       "agentPath": ".agents/skills/yoruba-localization-testing/SKILL.md",
-      "description": "Test Yoruba (yo) and English bilingual interfaces for tone marks, underdots, Unicode normalization, translation fallback, and accessibility. origin: ECC"
+      "description": "Test Yoruba (yo) and English bilingual interfaces for tone marks, underdots, Unicode normalization, translation fallback, and accessibility."
     }
   ]
 }

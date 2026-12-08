@@ -2,6 +2,21 @@
 
 All notable changes to **REA_Skill** are documented in this file.
 
+## [2.6.0] - 2026-12-08
+
+### Added
+- Morluto REA v7.0.0 Core Expansion: Added two new official REA engineering skills (rea-artifact-format and rea-bug-fix), synced reverse-engineer-anything (v63 + references/desktop-build.md), rea-analysis-optimization, rea-changelog-update, rea-ci-tests-audit, and rea-tool-design while preserving local rea-anti-evasion and preflight hooks.
+- Anti-Slop v4.1.0 and Pixel Fidelity Gate: Added antislop-pixel (Python Playwright screenshot capture, calibrated structural/zoom/diff gates, and design.md extractor) and synced all 6 existing antislop skills (antislop, antislop-code, antislop-copywriting, antislop-human, antislop-layoutmobile, antislop-ui).
+- UI-Craft Modes, Impeccable v4.13.1, and TasteSkill v2.5.1: Added three specialized ui-craft modes (ui-craft-dense-dashboard, ui-craft-editorial, ui-craft-minimal) and synced all 34 ui-craft reference docs; synced impeccable v4.13.1 (reference docs, agent TOMLs, font-index and live-browser scripts); upgraded design-taste-frontend to tasteskill 2.5.1 including 22 reference docs, 12 validation scripts, and library templates.
+- Understand-Anything MCP and New Agents: Synced understand-anything-plugin with new packages/mcp server, code-lesson-writer and container-namer agents, session-start-stale-check.mjs, normalize-tour.mjs, prune-code-lessons.mjs, and updated understand, understand-dashboard, and understand-domain skills.
+- PayloadsAllTheThings 64th Domain: Added payloads-dos (Denial of Service) under payloads-web and refreshed payloads-file-upload, payloads-prompt-injection, payloads-ssrf, and payloads-xs-leak from upstream README.md.
+
+### Changed
+- REA v7.0.0 Format Routing: Updated rea-universal-orchestrator, rea-web-bundle-recovery, rea-firmware-iot-extension, rea-game-asset-recovery, rea-database-storage-recovery, and rea-protocol-api-recovery to route Node.js SEA, Deno standalone (d3n0l4nd), WeChat wxapkg, uClinux bFLT, HTTP/3 QUIC, Playwright trace v10, GPU asset headers (DDS/GLB/KTX/KTX2), inspect_gpu_code_objects (CUDA/CUBIN/PTX/HIP), inspect_model_artifact (GGUF/safetensors/PyTorch/pickle), inspect_erlang_beam, Ghidra GameCube/Wii DOL and PowerPC ELFv2, and Desktop Build Computer workflows.
+- Counter-Anti-REA v2.6.0 (ANTI-REA V20.0 and BLA v3.8.1): Upgraded rea-anti-evasion, scripts/rea-preflight-sanitize.mjs, and scripts/test-preflight.mjs to detect ANTI-REA V20.0 (_mm_unpackhi_epi64, portable_simd128, sample_vault_ciphertext_digest, antirea_resolve_symbol_by_hash, rewrite_llvm_ir_mba) and BLA v3.8.1 (.bunfs-snapshot, 0x40000100 self-seal sentinel, single-transaction SQLite honey-schemas/canaries, plaintext-scan-truncated, bidi/zero-width spoofing).
+- Ecosystem Tool Updates: Updated agent-reach (v1.6.1), claude-mem (v17.3.0), brightdata-mcp (v4.12.0), playwright-mcp (v0.0.86), lightpanda, strix (v1.8.0), apktool, and surfsense (v2.3.0).
+- Release Scale and Verification: Synchronized all mirrors (skills/<category>/, .agents/skills/, global IDE skills), manifests (package.json, .claude-plugin/plugin.json, .claude-plugin/marketplace.json, claude-skills.json), and documentation (README.md, MINDMAP.md, AGENTS.md, docs/index.html, docs/llms.txt) to v2.6.0 (549 skills across 42 categories).
+
 ## [2.5.0] - 2026-11-28
 
 ### Added

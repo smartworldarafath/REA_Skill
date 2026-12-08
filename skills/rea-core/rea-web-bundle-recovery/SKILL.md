@@ -11,6 +11,7 @@ Covers all first-party web bundle recovery, source map reconstruction, Electron 
 ## Execution Pipeline
 1. **Bundle & Module Graph Discovery:**
    - Use REA MCP tools: `analyze_web_bundle`, `recover_javascript_sources`, `trace_web_module_imports`, `trace_web_source_location`, `compare_source_to_bundle`, and `export_web_scripts`.
+   - For packaged single-binary JS runtimes and mini-programs (`REA v7`): use `inspect_artifact` and `extract_artifact` for **Node.js Single Executable Applications (SEA)**, **Deno `compile` executables (`d3n0l4nd`)**, **Bun standalone executables**, and **WeChat mini-program `.wxapkg`** (`0xBE`/`0xED`) without executing the target binary or deserializing V8 snapshots. For offline browser runs, inspect **Playwright trace v10 ZIPs** via `inspect_playwright_trace`.
    - For Electron apps, use `inspect_electron_fuses`, `list_electron_targets`, `inspect_electron_page`, and `analyze_javascript_application`, and unpack `.asar` archives into clean workspace directories.
    - For WebAssembly (`.wasm`), use `inspect_wasm_artifact` and `compare_wasm_interfaces` alongside `wasm2wat` / `wasm-decompile` to recover C/C++/Rust/Go logic.
 2. **AST De-Minification & Component Reconstruction:**

@@ -19,19 +19,26 @@ The headless browser built from scratch for AI agents and automation.
 | Memory (peak, 100 pages) | 123MB | 2GB | ~16x less |
 | Execution time (100 pages) | 5s | 46s | ~9x faster |
 
-## Install
+## Install & Skills Integration
 
-**Homebrew (macOS):**
+**Skill Installation:**
 ```bash
+npx skills add lightpanda-io/agent-skill
+```
+
+**Package Managers / Nix / Nightly:**
+```bash
+# Homebrew (macOS)
 brew install lightpanda-io/browser/lightpanda
-```
 
-**Arch Linux:**
-```bash
+# Arch Linux
 yay -S lightpanda-nightly-bin
+
+# Nix flake (run directly without manual binary install)
+nix run github:lightpanda-io/browser -- --help
 ```
 
-**Download:** [nightly builds](https://github.com/lightpanda-io/browser/releases/tag/nightly) for Linux and macOS (x86_64 and aarch64)
+**Download:** [nightly builds](https://github.com/lightpanda-io/browser/releases/tag/nightly) for Linux (`glibc >= 2.35` x86_64, `>= 2.38` arm64 — avoid musl Alpine/Android Bionic) and macOS (`x86_64` and `aarch64`).
 
 ## Usage for AI Agents
 

@@ -9,7 +9,7 @@
     {
       "name": "rea-skills",
       "source": "./",
-      "description": "Unified 169-Skill Reverse Engineering, Payload Library, Lost Source Code Recovery, Security Auditing & Multi-Agent Intelligence Suite across 34 categories.",
+      "description": "Unified 549-Skill Reverse Engineering (REA v7), Payload Library, Lost Source Code Recovery, Security Auditing & Multi-Agent Intelligence Suite across 42 categories.",
       "category": "engineering",
       "keywords": [
         "reverse-engineering",
@@ -22,5 +22,5 @@
       ]
     }
   ],
-  "version": "2.1.0"
+  "version": "2.6.0"
 }
