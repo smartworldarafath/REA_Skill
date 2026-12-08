@@ -10,8 +10,8 @@ Covers all first-party protocol interoperability, packet capture dissection, Pro
 
 ## Execution Pipeline
 1. **Packet & Frame Dissection:**
-   - Use REA MCP tools: `inspect_pcap_client`, `inspect_pcap_capture`, `inspect_packet_capture`, `inspect_packet_fields`, `inspect_web_network_capture`, and `compare_web_captures`.
-   - Identify frame headers, magic bytes, endianness, length prefixes, sequence numbers, opcodes, and checksum/CRC algorithms.
+   - Use REA MCP tools: `inspect_pcap_client`, `inspect_pcap_capture`, `inspect_packet_capture`, `inspect_packet_fields`, `inspect_web_network_capture`, `inspect_playwright_trace` (offline Playwright trace v10 ZIP), and `compare_web_captures`.
+   - Identify frame headers, HTTP/3 QUIC streams (using native `mitmproxy` captures), magic bytes, endianness, length prefixes, sequence numbers, opcodes, and checksum/CRC algorithms.
 2. **Schema & State Machine Reconstruction:**
    - For Protobuf/gRPC: extract embedded FileDescriptorProto blobs from binaries or decode raw wire tags (`varint`, `length-delimited`, `fixed32/64`) to reconstruct valid `.proto` v2/v3 definitions.
    - For REST/GraphQL/WebSockets: generate OpenAPI 3.1 (`openapi.yaml`), GraphQL SDL (`schema.graphql`), or AsyncAPI specifications.
