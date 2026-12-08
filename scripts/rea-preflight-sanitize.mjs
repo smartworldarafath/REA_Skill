@@ -69,12 +69,21 @@ export function scanTextArtifact(filePath, content) {
     });
   }
 
-  if (/_bla_(?:nesting_breaker|decoy|state|slot)/i.test(content)) {
+  if (/[\u202A-\u202E\u2066-\u2069\u200B-\u200D\uFEFF]/.test(content.slice(1))) {
+    findings.push({
+      vector: 'bidi-zero-width-spoof',
+      severity: 'medium',
+      file: filePath,
+      detail: 'Hidden bidi override or zero-width/mid-file BOM characters detected; strip control/invisible glyphs before analysis.',
+    });
+  }
+
+  if (/_bla_(?:nesting_breaker|decoy|state|slot|honey|canary)|plaintext-scan-truncated/i.test(content)) {
     findings.push({
       vector: 'bla-decoy-marker',
       severity: 'medium',
       file: filePath,
-      detail: 'Explicit BLA decoy/breaker identifier detected.',
+      detail: 'Explicit BLA v3.8.1 decoy, honey, canary, or nesting breaker identifier detected.',
     });
   }
 
@@ -102,13 +111,20 @@ export function scanTextArtifact(filePath, content) {
       vector: 'honey-sourcemap',
       severity: 'medium',
       file: filePath,
-      detail: 'Suspicious SourceMap metadata; verify VLQ v3 mappings against live runtime stack traces before trusting.',
+      detail: 'Suspicious SourceMap metadata; verify VLQ v3 mappings or indexed SourceMap sections against live runtime stack traces before trusting.',
     });
   }
 
   if (ext === '.json' || ext === '.map') {
     const depth = measureJsonNestingDepth(content.slice(0, 512 * 1024));
-    if (depth > MAX_MODEL_NESTING) {
+    if (depth > 64) {
+      findings.push({
+        vector: 'plaintext-scan-truncated-depth',
+        severity: 'high',
+        file: filePath,
+        detail: `JSON/template nesting depth ${depth} exceeds 64-level plaintext parser cap; inspect structured leaf offsets safely.`,
+      });
+    } else if (depth > MAX_MODEL_NESTING) {
       findings.push({
         vector: 'json-nesting-budget-breaker',
         severity: 'high',
@@ -253,12 +269,20 @@ export function scanBinaryArtifact(filePath, buf) {
         detail: `Detected ${fuseCount} Electron fuse sentinels (>32 slice limit); scan full section for valid fuse payload.`,
       });
     }
-    if (latin.includes('antirea-rust-v20') || latin.includes('SIGSEGV_ENCLAVE_EPC_PAGE_FAULT')) {
+    if (/antirea-rust-v20|SIGSEGV_ENCLAVE_EPC_PAGE_FAULT|antirea_resolve_symbol_by_hash|sample_vault_ciphertext_digest|ANTIREA_RDATA_POOL|rewrite_llvm_ir_mba/.test(latin)) {
       findings.push({
         vector: 'antirea-vm-or-crash-decoy',
         severity: 'high',
         file: filePath,
-        detail: 'ANTI-REA polymorphic VM or crash-trace decoy marker detected; verify with dynamic stack traces and DBI.',
+        detail: 'ANTI-REA V20 polymorphic VM, hash-resolved IAT, LLVM MBA, or crash-trace decoy marker detected; verify with dynamic stack traces and DBI.',
+      });
+    }
+    if (/\.bunfs-snapshot|0x40000100/.test(latin)) {
+      findings.push({
+        vector: 'bunfs-self-seal-sidecar',
+        severity: 'high',
+        file: filePath,
+        detail: 'BLA Bun standalone .bunfs-snapshot or 0x40000100 self-seal sentinel detected; validate sidecar digests before patching.',
       });
     }
     if (latin.includes('27042') && /frida-agent|frida-gadget|gum-js-loop/i.test(latin)) {
