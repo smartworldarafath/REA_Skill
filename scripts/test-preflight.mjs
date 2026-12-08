@@ -72,6 +72,18 @@ test('detects >32 decoy Electron fuse sentinels and anti-Frida probes in binarie
   assert.ok(vectors.includes('anti-frida-probe'));
 });
 
+test('detects ANTI-REA V20 symbols, BLA bunfs sidecar, and bidi/zero-width spoofing', () => {
+  const binPayload = Buffer.from('antirea_resolve_symbol_by_hash ANTIREA_RDATA_POOL .bunfs-snapshot 0x40000100', 'latin1');
+  const binFindings = scanBinaryArtifact('hardened.exe', binPayload).map(f => f.vector);
+  assert.ok(binFindings.includes('antirea-vm-or-crash-decoy'));
+  assert.ok(binFindings.includes('bunfs-self-seal-sidecar'));
+
+  const bidiText = 'const key = "abc\u202Edef"; const _bla_canary_1 = 1;';
+  const txtFindings = scanTextArtifact('decoy.js', bidiText).map(f => f.vector);
+  assert.ok(txtFindings.includes('bidi-zero-width-spoof'));
+  assert.ok(txtFindings.includes('bla-decoy-marker'));
+});
+
 test('clean repository fixture yields zero trap findings', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rea-clean-'));
   try {
