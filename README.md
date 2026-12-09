@@ -29,10 +29,15 @@
 
 [Overview](#overview) &bull; [Quickstart](#quickstart) &bull; [Autonomous Agents](#-autonomous-coding-agents-vs-standard-chat-llms-tier-1-native-execution) &bull; [Categories](#categories) &bull; [Skill Index](#skill-index) &bull; [Mindmap](MINDMAP.md) &bull; [Platforms & MCP](#supported-platforms--mcp-configuration) &bull; [Roadmap](#roadmap) &bull; [Contributing](#contributing)
 
+<p align="center">
+  <a href="https://github.com/smartworldarafath/REA_Skill/releases"><img src="https://img.shields.io/github/downloads/smartworldarafath/REA_Skill/total?style=for-the-badge&logo=github&color=0ea5e9&label=Downloads" alt="Total Downloads" /></a>
+  <a href="https://hits.sh/github.com/smartworldarafath/REA_Skill/"><img src="https://hits.sh/github.com/smartworldarafath/REA_Skill.svg?style=for-the-badge&label=Visits&color=8b5cf6" alt="Total Visits" /></a>
+  <a href="https://github.com/smartworldarafath/REA_Skill/watchers"><img src="https://img.shields.io/github/watchers/smartworldarafath/REA_Skill?style=for-the-badge&logo=github&color=10b981&label=Watching" alt="Watching" /></a>
+</p>
+
 </div>
 
 ---
-
 
 <div align="center">
 
@@ -67,13 +72,6 @@
 </p>
 
 </div>
-
-
-<p align="center">
-  <a href="https://github.com/smartworldarafath/REA_Skill/releases"><img src="https://img.shields.io/github/downloads/smartworldarafath/REA_Skill/total?style=for-the-badge&logo=github&color=0ea5e9&label=Downloads" alt="Total Downloads" /></a>
-  <a href="https://hits.sh/github.com/smartworldarafath/REA_Skill/"><img src="https://hits.sh/github.com/smartworldarafath/REA_Skill.svg?style=for-the-badge&label=Visits&color=8b5cf6" alt="Total Visits" /></a>
-  <a href="https://github.com/smartworldarafath/REA_Skill/watchers"><img src="https://img.shields.io/github/watchers/smartworldarafath/REA_Skill?style=for-the-badge&logo=github&color=10b981&label=Watching" alt="Watching" /></a>
-</p>
 
 ## Overview
 
