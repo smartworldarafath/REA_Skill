@@ -31,7 +31,7 @@
 
 <p align="center">
   <a href="https://github.com/smartworldarafath/REA_Skill/releases"><img src="https://img.shields.io/github/downloads/smartworldarafath/REA_Skill/total?style=for-the-badge&logo=github&color=0ea5e9&label=Downloads" alt="Total Downloads" /></a>
-  <a href="https://hits.sh/github.com/smartworldarafath/REA_Skill/"><img src="https://hits.sh/github.com/smartworldarafath/REA_Skill.svg?style=for-the-badge&label=Visits&color=8b5cf6" alt="Total Visits" /></a>
+  <a href="https://github.com/smartworldarafath/REA_Skill/graphs/traffic"><img src="https://raw.githubusercontent.com/smartworldarafath/smartworldarafath/main/assets/visits/REA_Skill.svg" alt="Total Visits" /></a>
   <a href="https://github.com/smartworldarafath/REA_Skill/watchers"><img src="https://img.shields.io/github/watchers/smartworldarafath/REA_Skill?style=for-the-badge&logo=github&color=10b981&label=Watching" alt="Watching" /></a>
 </p>
 
